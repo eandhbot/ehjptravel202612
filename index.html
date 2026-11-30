@@ -2913,8 +2913,8 @@
         ]
       },
       {
-        id: 'd28', shortDate: '12/28', dow: '一・金澤', title: '兼六園・近江町市場・東茶屋街工藝・農口清酒・魚河岸晚餐',
-        deadline: '<i class="ic ic-clock"></i> 最遲出門：約 11:00 出門（兼六園 17:00 關、近江町市場與茶屋街約 17:00 收）',
+        id: 'd28', shortDate: '12/28', dow: '一・金澤', title: '近江町市場・兼六園・東茶屋街工藝・農口清酒・魚河岸晚餐',
+        deadline: '<i class="ic ic-clock"></i> 最遲出門：約 10:00 出門（兼六園 17:00 關、近江町市場與茶屋街約 17:00 收）',
         deadlineTone: 'warn',
         weather: { city: '金澤・兼六園／東茶屋街', lat: 36.5613, lon: 136.6562, note: '冬季濕冷石路濕滑，著防水防滑鞋', links: [
           { label: '日本氣象廳｜石川', url: 'https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=170000' },
@@ -2930,23 +2930,24 @@
           text: '<i class="ic ic-ban"></i> 重要避雷：石川縣立圖書館官方公告 2026/12/21–2027/1/25 因系統更新長期休館，12/27–28 均不開放，切勿白跑一趟！'
         },
         sheet: {
-          title: '<i class="ic ic-ticket"></i> 12/28 金澤周遊巴士與中央市場交通',
+          title: '<i class="ic ic-ticket"></i> 12/28 近江町市場與中央市場交通',
           steps: [
-            '<b>Step 1｜金澤站東口 6 號乘車處：</b>搭「城下まち金沢周遊バス」右回り，於「兼六園下・金沢城」下車。',
-            '<b>Step 2｜金澤城 → 近江町市場：</b>由石川門步行約 10–15 分鐘；去東茶屋街可搭北鐵巴士或的士。',
-            '<b>Step 3｜SAKE 食堂 by 農口尚彦研究所：</b>金澤站「あんと西」1F，距離 JR 閘口步行 1 分鐘。'
+            '<b>Step 1｜金澤站 → 近江町市場：</b>步行約 15 分鐘，或搭北鐵巴士到「武蔵ヶ辻・近江町市場」（請用 Google Maps 確認當日走法）。',
+            '<b>Step 2｜近江町市場 → 兼六園 → 金澤城公園：</b>兼六園與金澤城相鄰，逛完兼六園可直接走去石川門。',
+            '<b>Step 3｜東茶屋街 → 金澤站 SAKE 食堂：</b>搭北鐵巴士或的士回金澤站，SAKE 食堂在「あんと西」1F。',
+            '<b>Step 4｜魚がし食堂 中央市場店：</b>巴士約 3 分鐘到「西念西」再走約 4 分鐘，或搭的士。只收現金，建議先預約 076-213-5428。'
           ],
-          mapUrl: 'https://www.google.com/maps/search/?api=1&query=金沢駅兼六園口バスターミナル6番のりば',
-          mapLabel: '<i class="ic ic-pin"></i> 金澤站東口 6 號站牌'
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=近江町市場',
+          mapLabel: '<i class="ic ic-pin"></i> 近江町市場'
         },
         events: [
-          { time: '11:00', title: '金澤站東口 6 號站牌 → 周遊巴士右回り', desc: '乘右回り巴士至「兼六園下・金沢城（石川門向かい）」下車，靠近桂坂口。', tags: [{ t: '<i class="ic ic-bus"></i> 周遊巴士', c: 'bus' }] },
-          { time: '11:30', title: '兼六園（霞ヶ池・徽軫燈籠・冬季雪吊）', desc: '冬季 08:00–17:00（最後入園 16:30），欣賞雪吊松樹。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }], must: '<i class="ic ic-star"></i> 必去' },
-          { time: '12:30', title: '金澤城公園・石川門', desc: '由桂坂口步行進入金澤城公園散步拍照，約 40 分鐘。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }] },
-          { time: '13:15', title: '近江町市場（午餐＋食べ歩き）', desc: '由石川門步行約 10–15 分鐘（最近巴士站「武蔵ヶ辻・近江町市場」）。海鮮丼、生蠔、螃蟹、可樂餅邊逛邊吃。多數店約 09:00–17:00，各店休日不同（週三休的店多）、年始 1/1–1/3 多休；12/28 是週一，應正常營業。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }, { t: '<i class="ic ic-food"></i> 海鮮午餐', c: 'food' }], must: '<i class="ic ic-star"></i> 必逛' },
+          { time: '10:00', title: '金澤站 → 近江町市場', desc: '步行約 15 分鐘，或搭北鐵巴士到「武蔵ヶ辻・近江町市場」（請用 Google Maps 確認）。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }, { t: '<i class="ic ic-bus"></i> 北鐵巴士', c: 'bus' }] },
+          { time: '10:30', title: '近江町市場（海鮮早午餐＋食べ歩き）', desc: '10:30 入場避開午餐人潮（約 12:00 起較擠）。海鮮丼、生蠔、螃蟹、可樂餅邊逛邊吃。多數店約 09:00–17:00，各店休日不同（週三休的店多）、年始 1/1–1/3 多休；12/28 是週一，應正常營業。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }, { t: '<i class="ic ic-food"></i> 海鮮', c: 'food' }], must: '<i class="ic ic-star"></i> 必逛' },
+          { time: '12:15', title: '兼六園（霞ヶ池・徽軫燈籠・冬季雪吊）', desc: '市場步行或搭巴士過去（請用 Google Maps 確認）。冬季 08:00–17:00（最後入園 16:30），欣賞雪吊松樹，約 1.5 小時。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }], must: '<i class="ic ic-star"></i> 必去' },
+          { time: '14:00', title: '金澤城公園・石川門', desc: '兼六園旁，由石川門進入散步拍照，約 40 分鐘。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }] },
           { time: '15:00', title: '東茶屋街 ＋ 傳統工藝（九谷燒・輪島漆器・水引・金澤しつらえ）', desc: '逛木格子茶屋街與工藝店，挑九谷燒、輪島漆器、水引，順試金箔雪糕。多數店約 17:00–17:30 收，預留 1.5 小時。', tags: [{ t: '<i class="ic ic-bus"></i> 巴士／的士', c: 'bus' }, { t: '<i class="ic ic-walk"></i> 步行選物', c: 'walk' }], must: '<i class="ic ic-star"></i> 必逛' },
           { time: '17:15', title: 'SAKE 食堂 by 農口尚彦研究所（金澤站あんと西 1F）', desc: '品嚐「人類國寶」釀酒師農口尚彥清酒試飲組合並可購酒（09:00–23:00，1/1 休館故排今日）。', tags: [{ t: '<i class="ic ic-food"></i> 清酒試飲', c: 'food' }], must: '<i class="ic ic-star"></i> 必喝' },
-          { time: '18:30', title: '魚河岸食堂・中央市場店（晚餐）', desc: '由金澤站搭的士前往。當季「喉黑魚」與季節限定「香箱蟹」（依當日供應）；晚餐 17:00–21:30，週三休。', tags: [{ t: '<i class="ic ic-taxi"></i> 的士', c: 'taxi' }, { t: '<i class="ic ic-food"></i> 海鮮晚餐', c: 'food' }], must: '<i class="ic ic-star"></i> 必吃' }
+          { time: '18:30', title: '魚河岸食堂・中央市場店（晚餐）', desc: '在金澤市中央批發市場內（西念 4-14-8）。由金澤站搭的士，或巴士約 3 分鐘到「西念西」再走約 4 分鐘。晚餐 17:00–21:00（最後點餐 20:30），全年無休，只收現金，建議預約 076-213-5428。', tags: [{ t: '<i class="ic ic-taxi"></i> 的士', c: 'taxi' }, { t: '<i class="ic ic-food"></i> 海鮮晚餐', c: 'food' }], must: '<i class="ic ic-star"></i> 必吃' }
         ]
       },
       {
@@ -3134,7 +3135,7 @@
       d25:{1:KAI,4:B(`湯畑附近的士招呼處（可請店家代叫）`,`草津温泉湯畑`,`叫不到車就請店家代叫，或用 GO 叫車應用程式；說「界 草津（かい くさつ）まで」。`)},
       d26:{0:B(`界 草津 玄關（預約的士）`,`界 草津`,`12/25 睡前已請櫃檯預約 11:00 的士，說「草津温泉バスターミナルまで」。`),1:KBT,2:KBT,4:B(`輕井澤站 北陸新幹線檢票口`,`軽井沢駅 新幹線改札口`,`巴士在北口下車，進站後跟「新幹線」標示走，看電子看板「はくたか 643 金沢」，5 號車 2D／2E。`)},
       d27:{0:B(`金澤站 綠色窗口／綠色售票機`,`金沢駅 みどりの窓口`,`新幹線改札口附近找「みどりの窓口」或綠色指定席券售票機，買「金沢→新高岡」來回（要選停新高岡的列車）。`),1:B(`新高岡站 南口的士乘場`,`新高岡駅 南口 タクシー乗り場`,`出閘後走南口（北口為預約的士專用），對司機說「おとぎの森公園まで」或出示日文地名。`),2:B(`高岡おとぎの森公園（叫的士）`,`高岡おとぎの森公園`,`說「高岡市美術館（たかおかしびじゅつかん）まで」；叫不到車可請公園服務處代叫或用 GO 應用程式。`),3:B(`高岡市美術館 門口（的士）→ 高岡站`,`高岡市美術館`,`說「高岡駅まで」。想搭普通萬葉線可走到「志貴野中學校前」電停（約 10 分鐘），但目前減班，請先看時刻。`),5:B(`JR 高岡站 城端線月台（往新高岡）`,`高岡駅`,`進 JR 高岡站改札後找「城端線・新高岡・城端方面」月台；班次少，剛走車就改搭站前的士。`)},
-      d28:{0:B(`金澤站東口（兼六園口）6 號巴士站`,`金沢駅 兼六園口 バスターミナル 6番のりば`,`出金澤站東口（鼓門方向），認「城下まち金沢周遊バス」右回り；找不到 6 號就看站牌有「兼六園下」的北鐵巴士。`),4:B(`武蔵ヶ辻・近江町市場 巴士站／的士`,`武蔵ヶ辻 近江町市場 バス停`,`去東茶屋街可搭往「橋場町」方向的北鐵巴士或直接叫的士；多數店約 17:00 收，別拖太晚。`),6:B(`金澤站東口的士乘場`,`金沢駅 兼六園口 タクシー乗り場`,`說「魚がし食堂 中央市場店まで」或出示日文地名。`)},
+      d28:{0:B(`金澤站東口（兼六園口）巴士站`,`金沢駅 兼六園口 バスターミナル`,`往近江町市場可步行約 15 分鐘，或搭北鐵巴士到「武蔵ヶ辻・近江町市場」；找不到站牌就走路，用 Google Maps 導航。`),4:B(`武蔵ヶ辻・近江町市場 巴士站／的士`,`武蔵ヶ辻 近江町市場 バス停`,`去東茶屋街可搭往「橋場町」方向的北鐵巴士或直接叫的士；多數店約 17:00 收，別拖太晚。`),6:B(`金澤站東口的士乘場`,`金沢駅 兼六園口 タクシー乗り場`,`說「魚がし食堂 中央市場店まで」或出示日文地名；也可搭北鐵巴士到「西念西」再走約 4 分鐘。只收現金，建議預約 076-213-5428。`)},
       d29:{1:B(`金澤站 北陸新幹線檢票口`,`金沢駅 新幹線改札口`,`看電子看板「かがやき 530 東京」，4 號車 20D／20E；提早 20 分鐘進站買便當。`),2:B(`東京站 JR 山手線月台（內回り，往品川・渋谷）`,`東京駅 山手線 内回り`,`出新幹線閘口後跟「山手線」標示，搭「內回り（品川・渋谷方向）」到五反田，約 20 分鐘。`),3:YAM(`搭「內回り（渋谷・新宿方向）」約 5 分鐘到澀谷站。`)},
       d30:{0:YAM(`搭「內回り」約 20 分鐘到新宿，LUMINE EST 與新宿站東口／中央東口直結。`),2:B(`新宿站 山手線（外回り，往原宿）`,`新宿駅 山手線 外回り`,`搭「外回り」2 站到原宿（途經代々木）。`),3:B(`原宿站 山手線（外回り，往渋谷）`,`原宿駅`,`搭「外回り」1 站到澀谷；晚上由澀谷回五反田同樣搭「外回り」。`)},
       d31:{0:YAM(`搭「外回り」2 站到品川 → 轉 JR 東海道線往橫濱 → 轉根岸線到關內，由「南口」出站，OMO7 就在站前。`)},
@@ -3149,7 +3150,7 @@
       d25:'界草津|界 草津|taxi;湯畑|草津温泉湯畑|taxi;西之河原|草津 西の河原公園|taxi;界草津|界 草津|',
       d26:'界草津|界 草津|taxi;草津BT|草津温泉バスターミナル|bus;輕井澤站|軽井沢駅|train;金澤站|金沢駅|',
       d27:'金澤站|金沢駅|train;新高岡|新高岡駅|taxi;童話之森|高岡おとぎの森公園|taxi;藤子畫廊|高岡市美術館|taxi;高岡站|高岡駅|train;金澤站|金沢駅|',
-      d28:'金澤站|金沢駅|bus;兼六園|兼六園|walk;近江町市場|近江町市場|bus;東茶屋街|ひがし茶屋街|bus;金澤站|金沢駅|taxi;魚河岸食堂|魚がし食堂 中央市場店 金沢|',
+      d28:'金澤站|金沢駅|walk;近江町市場|近江町市場|walk;兼六園|兼六園|walk;金澤城|金沢城公園|bus;東茶屋街|ひがし茶屋街|bus;金澤站|金沢駅|taxi;魚河岸食堂|魚がし食堂 中央市場店 金沢|',
       d29:'金澤站|金沢駅|train;東京站|東京駅|train;五反田|五反田駅|train;澀谷|渋谷駅|',
       d30:'五反田|五反田駅|train;新宿|新宿駅|train;原宿|原宿駅|train;澀谷|渋谷駅|train;五反田|五反田駅|',
       d31:'五反田|五反田駅|train;橫濱|横浜駅|train;OMO7|OMO7横浜|walk;中華街|横浜中華街|walk;紅磚倉庫|横浜赤レンガ倉庫|',
@@ -3363,7 +3364,7 @@
       { status: 'open', badge: '<i class="ic ic-check"></i> 12/27 開放（彈性次要）', title: '金澤 21 世紀美術館', info: '12/27（日）展覽區 10:00–18:00；12/28 閉館、12/29–1/1 全館休館。安排為 12/27 下午彈性次要行程。', map: 'https://www.google.com/maps/search/?api=1&query=金沢21世紀美術館', site: 'https://www.kanazawa21.jp/data_list.php?d=517&g=61' },
       { status: 'closed', badge: '<i class="ic ic-ban"></i> 休館避雷（不白跑）', title: '石川縣立圖書館', info: '官方公告 2026/12/21 至 2027/1/25 因系統更新長期休館，本次旅程不安排入館，留待下次再訪。', map: 'https://www.google.com/maps/search/?api=1&query=石川県立図書館', site: 'https://www.library.pref.ishikawa.lg.jp/contents/guidance/index.html' },
       { status: 'open', badge: '<i class="ic ic-check"></i> 12/28 確認開放', title: '兼六園 ＆ 金澤城公園', info: '冬季兼六園 08:00–17:00（最後入園 16:30）；金澤城公園 08:00–17:00（室內設施至 16:30）。', map: 'https://www.google.com/maps/search/?api=1&query=兼六園', site: 'https://shiro-niwa.pref.ishikawa.lg.jp/t_chinese/info.html' },
-      { status: 'open', badge: '<i class="ic ic-check"></i> 12/28 預計營業', title: '近江町市場', info: '約 170 店，多數約 09:00–17:00，各店休日不同；年始 1/1–1/3 多休。排在 12/28（週一）午餐。', map: 'https://www.google.com/maps/search/?api=1&query=近江町市場', site: 'https://ohmicho-ichiba.com/' },
+      { status: 'open', badge: '<i class="ic ic-check"></i> 12/28 預計營業', title: '近江町市場', info: '約 170 店，多數約 09:00–17:00，各店休日不同；年始 1/1–1/3 多休。排在 12/28（週一）10:30。', map: 'https://www.google.com/maps/search/?api=1&query=近江町市場', site: 'https://ohmicho-ichiba.com/' },
       { status: 'ny', badge: '<i class="ic ic-torii"></i> 元旦 1/1 照常開放', title: '橫濱紅磚倉庫・World Porters・山下公園', info: '安排於 12/31 晚與 1/1 全日；紅磚倉庫與 World Porters 元旦均照常營業，不怕摸門釘。', map: 'https://www.google.com/maps/search/?api=1&query=横浜赤レンガ倉庫', site: 'https://www.yokohama-akarenga.jp/' }
     ];
 
@@ -3392,9 +3393,9 @@
        8. 美食推薦 (#food) 與 購物指南 (#shopping) 單手分類篩選
     ======================================================================== */
     const FOOD_ITEMS = [
-      { tags: ['金澤'], title: '魚河岸食堂・中央市場店', badge: '<i class="ic ic-star"></i> 12/28 晚餐', hours: '平日 11:00–14:30 / 17:00–21:30（週三休）', desc: '當季「喉黑魚」及季節限定「香箱蟹」（依當日供應），晚上較車站店空曠。12/28 改排晚餐（17:00–21:30），由金澤站搭的士前往。', site: 'https://kanazawa-ichibadori.com/shop/61/', map: 'https://www.google.com/maps/search/?api=1&query=魚がし食堂中央市場店金沢' },
+      { tags: ['金澤'], title: '魚河岸食堂・中央市場店', badge: '<i class="ic ic-star"></i> 12/28 晚餐', hours: '午餐 11:00–14:30／晚餐 17:00–21:00（LO 20:30），全年無休，只收現金', desc: '當季「喉黑魚」及季節限定「香箱蟹」（依當日供應），晚上較車站店空曠。12/28 排晚餐，建議先預約（076-213-5428）；由金澤站搭的士，或巴士到「西念西」再走約 4 分鐘。', site: 'https://kanazawa-ichibadori.com/shop/61/', map: 'https://www.google.com/maps/search/?api=1&query=魚がし食堂中央市場店金沢' },
       { tags: ['金澤'], title: 'SAKE 食堂 by 農口尚彦研究所', badge: '<i class="ic ic-star"></i> 必喝國寶清酒', hours: '09:00–23:00（1/1 休館，排 12/28）', desc: '金澤站「あんと西」1F，JR 閘口步行 1 分鐘。提供人類國寶釀酒師清酒單杯、試飲組合與購酒。', site: 'https://noguchi-naohiko.co.jp/shop_dining', map: 'https://www.google.com/maps/search/?api=1&query=SAKE食堂by農口尚彦研究所' },
-      { tags: ['金澤'], title: '近江町市場海鮮丼 ＆ 金澤關東煮', badge: '<i class="ic ic-star"></i> 12/28 午餐', hours: '約 09:00–17:00（各店不同，1/1–1/3 多休）', desc: '山さん寿司、市之藏海鮮丼；晚上可於金澤站周邊品嚐車麩、赤卷、蘿蔔與蟹面金澤關東煮。', site: 'https://www.kanazawa-kankoukyoukai.or.jp/omicho', map: 'https://www.google.com/maps/search/?api=1&query=近江町市場' },
+      { tags: ['金澤'], title: '近江町市場海鮮丼 ＆ 金澤關東煮', badge: '<i class="ic ic-star"></i> 12/28 10:30', hours: '約 09:00–17:00（各店不同，1/1–1/3 多休）', desc: '山さん寿司、市之藏海鮮丼；晚上可於金澤站周邊品嚐車麩、赤卷、蘿蔔與蟹面金澤關東煮。', site: 'https://www.kanazawa-kankoukyoukai.or.jp/omicho', map: 'https://www.google.com/maps/search/?api=1&query=近江町市場' },
       { tags: ['金澤'], title: '東茶屋街金箔甜品・加賀棒茶', badge: '散步甜點', hours: '約 10:00–17:00', desc: '金箔冰淇淋、加賀棒茶甜品與手工和菓子，逛傳統工藝店時最適合分享。', site: 'https://www.google.com/maps/search/?api=1&query=ひがし茶屋街金箔ソフト', map: 'https://www.google.com/maps/search/?api=1&query=ひがし茶屋街金箔ソフト' },
       { tags: ['橫濱'], title: '萬珍樓點心舗（橫濱中華街）', badge: '<i class="ic ic-torii"></i> 1/1 元旦確認營業', ny: true, hours: '官方公告 2027/1/1–1/3 08:00–22:00', desc: '廣東點心及港式飲茶，元旦首選午餐！元旦人流較多建議早少少到。', site: 'https://www.manchinro.com/2026/', map: 'https://www.google.com/maps/search/?api=1&query=萬珍樓點心舗横浜中華街' },
       { tags: ['橫濱'], title: '鵬天閣新館（燒小籠包）＆ 菜香新館', badge: '中華街名店', hours: '元旦營業請當天確認', desc: '鵬天閣爆汁煎香燒小籠包適合邊逛邊吃；菜香新館適合坐下慢享手工粵式點心。', site: 'https://www.houtenkaku.com/', map: 'https://www.google.com/maps/search/?api=1&query=鵬天閣新館横浜中華街' },
