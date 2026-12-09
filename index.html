@@ -3058,8 +3058,14 @@
           { time: '11:30', title: '草輕交通巴士出發（非預約制・¥2,240/人）', desc: '草津溫泉 BT ⑦ 號 → 輕井澤站北口，支援感應信用卡付款，預計 12:55 抵達。', tags: [{ t: '<i class="ic ic-bus"></i> 草輕巴士', c: 'bus' }] },
           { time: '12:55', title: '輕井澤站北口下車（預留 2 小時 41 分）', desc: '跟「北陸新幹線」指示入站前先於車站周邊吃午餐及上洗手間。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }, { t: '<i class="ic ic-food"></i> 午餐', c: 'food' }] },
           { time: '15:36', title: 'はくたか 643 號｜輕井澤 → 金澤', desc: '5 號車 2D、2E（已於 12/24 取實體票直接入閘），預計 17:30 抵金澤。', tags: [{ t: '<i class="ic ic-train"></i> 北陸新幹線', c: 'train' }], must: '<i class="ic ic-star"></i> 已購車票' },
-          { time: '17:30', title: '抵達金澤站 → 入住 Daiwa Roynet Hotel MIYABI', desc: '步行約 3 分鐘辦理入住，晚上可於站周邊吃熱騰騰金澤關東煮。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }] }
-        ]
+          { time: '17:30', title: '抵達金澤站 → 入住 Daiwa Roynet Hotel MIYABI', desc: '步行約 3 分鐘辦理入住，晚上於金澤站周邊輕鬆吃晚餐（金澤關東煮／拉麵）及休息。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }, { t: '<i class="ic ic-food"></i> 晚餐', c: 'food' }] }
+        ],
+        refTip: {
+          note: '今晚有空想找晚餐可參考（非必去，不影響主行程）：',
+          links: [
+            { label: '金澤參考美食（麺屋大河等）', section: 'food', filterEl: 'foodFilters', cat: '金澤' }
+          ]
+        }
       },
       {
         id: 'd27', shortDate: '12/27', dow: '日・高岡', title: '高岡多啦A夢深度朝聖（主）＋ 21世紀美術館（次）',
@@ -3095,8 +3101,16 @@
           { time: '14:15', title: '③ 往高岡站（多啦A夢電車運休中，改搭的士）', desc: '藤子畫廊出來搭的士到高岡站（約 10 分鐘，以 Google Maps 為準）。普通萬葉線電車仍行駛，但目前為減班時刻（司機不足），建議以的士為主。', tags: [{ t: '<i class="ic ic-taxi"></i> 的士', c: 'taxi' }, { t: '<i class="ic ic-train"></i> 萬葉線（普通車）', c: 'train' }] },
           { time: '14:35', title: '④ 多啦A夢散步道（12座銅像）＋ ⑤ 多啦A夢郵筒', desc: '高岡站前 Wing Wing 廣場欣賞 12 座高岡銅器角色像，並於站內 1F「Curun Takaoka」多啦A夢郵筒寄出蓋有高岡限定郵戳的明信片返港！', tags: [{ t: '<i class="ic ic-walk"></i> 步行打卡', c: 'walk' }], must: '<i class="ic ic-star"></i> 必去' },
           { time: '15:10', title: 'JR 城端線返新高岡站 → 新幹線回金澤', desc: '由高岡站搭 JR 城端線（約 3 分鐘，或的士 8 分鐘）返新高岡站轉北陸新幹線回金澤。', tags: [{ t: '<i class="ic ic-train"></i> JR ＋ 新幹線', c: 'train' }] },
-          { time: '15:45–17:45', title: '【次要彈性】金澤 21 世紀美術館', desc: '12/27 週日展覽區開至 18:00（12/28 閉館）。若 15:30 前返抵金澤可入場睇展覽；若高岡玩得較晚則改去免費空間打卡或返酒店嘆茶休息。', tags: [{ t: '<i class="ic ic-walk"></i> 彈性次要', c: 'walk' }] }
-        ]
+          { time: '15:45–17:45', title: '【次要彈性】金澤 21 世紀美術館（時間充裕才去）', desc: '12/27 週日開放至 18:00（12/28 閉館、12/29–1/1 全館休館），回金澤後若體力與時間充裕可安排。', tags: [{ t: '<i class="ic ic-walk"></i> 彈性次要', c: 'walk' }] }
+        ],
+        refTip: {
+          note: '回金澤後有餘裕可順路參考（非必去，一鍵滑動至清單）：',
+          links: [
+            { label: '金澤日潮選物 5 店', section: 'shopping', filterEl: 'shopFilters', cat: '金澤日潮選物' },
+            { label: '金澤參考景點（石浦神社・柳宗理僅週日開）', section: 'places' },
+            { label: '金澤參考美食（麺屋大河等）', section: 'food', filterEl: 'foodFilters', cat: '金澤' }
+          ]
+        }
       },
       {
         id: 'd28', shortDate: '12/28', dow: '一・金澤', title: '近江町市場・兼六園・東茶屋街工藝・農口清酒・魚河岸晚餐',
@@ -3128,13 +3142,22 @@
         },
         events: [
           { time: '10:00', title: '金澤站 → 近江町市場', desc: '步行約 15 分鐘，或搭北鐵巴士到「武蔵ヶ辻・近江町市場」（請用 Google Maps 確認）。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }, { t: '<i class="ic ic-bus"></i> 北鐵巴士', c: 'bus' }] },
-          { time: '10:30', title: '近江町市場（海鮮早午餐＋食べ歩き）', desc: '10:30 入場避開午餐人潮（約 12:00 起較擠）。海鮮丼、生蠔、螃蟹、可樂餅邊逛邊吃。多數店約 09:00–17:00，各店休日不同（週三休的店多）、年始 1/1–1/3 多休；12/28 是週一，應正常營業。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }, { t: '<i class="ic ic-food"></i> 海鮮', c: 'food' }], must: '<i class="ic ic-star"></i> 必逛' },
-          { time: '12:15', title: '兼六園（霞ヶ池・徽軫燈籠・冬季雪吊）', desc: '市場步行或搭巴士過去（請用 Google Maps 確認）。冬季 08:00–17:00（最後入園 16:30），欣賞雪吊松樹，約 1.5 小時。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }], must: '<i class="ic ic-star"></i> 必去' },
+          { time: '10:30', title: '近江町市場（海鮮早午餐）', desc: '10:30 入場避開午餐人潮，品嚐新鮮海鮮丼、生蠔、螃蟹與可樂餅。12/28 週一多數店家正常營業。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }, { t: '<i class="ic ic-food"></i> 海鮮早午餐', c: 'food' }], must: '<i class="ic ic-star"></i> 必逛' },
+          { time: '12:15', title: '兼六園（冬季雪吊）', desc: '冬季開放 08:00–17:00（最後入園 16:30），欣賞日本三大名園冬季限定雪吊松樹景觀。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }], must: '<i class="ic ic-star"></i> 必去' },
           { time: '14:00', title: '金澤城公園・石川門', desc: '兼六園旁，由石川門進入散步拍照，約 40 分鐘。', tags: [{ t: '<i class="ic ic-walk"></i> 步行', c: 'walk' }] },
-          { time: '15:00', title: '東茶屋街 ＋ 傳統工藝（九谷燒・輪島漆器・水引・金澤しつらえ）', desc: '逛木格子茶屋街與工藝店，挑九谷燒、輪島漆器、水引，順試金箔雪糕。多數店約 17:00–17:30 收，預留 1.5 小時。', tags: [{ t: '<i class="ic ic-bus"></i> 巴士／的士', c: 'bus' }, { t: '<i class="ic ic-walk"></i> 步行選物', c: 'walk' }], must: '<i class="ic ic-star"></i> 必逛' },
+          { time: '15:00', title: '東茶屋街 ＆ 金澤傳統工藝', desc: '逛九谷燒、輪島漆器、金澤水引及金箔小物，兼品嚐金箔軟雪糕與抹茶（多數店 17:00–17:30 收）。', tags: [{ t: '<i class="ic ic-bus"></i> 巴士／的士', c: 'bus' }, { t: '<i class="ic ic-walk"></i> 散步買工藝', c: 'walk' }], must: '<i class="ic ic-star"></i> 必逛' },
           { time: '17:15', title: 'SAKE 食堂 by 農口尚彦研究所（金澤站あんと西 1F）', desc: '品嚐「人類國寶」釀酒師農口尚彥清酒試飲組合並可購酒（09:00–23:00，1/1 休館故排今日）。', tags: [{ t: '<i class="ic ic-food"></i> 清酒試飲', c: 'food' }], must: '<i class="ic ic-star"></i> 必喝' },
           { time: '18:30', title: '魚河岸食堂・中央市場店（晚餐）', desc: '在金澤市中央批發市場內（西念 4-14-8）。由金澤站搭的士，或巴士約 3 分鐘到「西念西」再走約 4 分鐘。晚餐 17:00–21:00（最後點餐 20:30），全年無休，只收現金，建議預約 076-213-5428。', tags: [{ t: '<i class="ic ic-taxi"></i> 的士', c: 'taxi' }, { t: '<i class="ic ic-food"></i> 海鮮晚餐', c: 'food' }], must: '<i class="ic ic-star"></i> 必吃' }
-        ]
+        ],
+        refTip: {
+          note: '今日各站順路參考口袋名單（非必去，點按鈕直接滑過去看）：',
+          links: [
+            { label: '金澤參考美食（もりもり寿し・箔一・烏鶏庵）', section: 'food', filterEl: 'foodFilters', cat: '金澤' },
+            { label: '金澤工藝選物（八百萬本舗・金箔屋さくだ）', section: 'shopping', filterEl: 'shopFilters', cat: '金澤工藝' },
+            { label: '金澤日潮選物 5 店（香林坊～竪町）', section: 'shopping', filterEl: 'shopFilters', cat: '金澤日潮選物' },
+            { label: '金澤參考景點（石浦神社・蓄音器館・忍者寺）', section: 'places' }
+          ]
+        }
       },
       {
         id: 'd29', shortDate: '12/29', dow: '二・東京', title: '金澤 → 東京五反田 ＋ 澀谷初回購物',
@@ -3456,10 +3479,37 @@
             `).join('')}
           </div>
         </div>
+        ${day.refTip ? `
+          <div class="rounded-2xl bg-[#EEF7FC] border-2 border-[#CFEAF7] p-3.5 mt-3">
+            <p class="text-xs font-black text-[#225775] mb-2"><i class="ic ic-pin"></i> 順路參考小提醒：${day.refTip.note}</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${day.refTip.links.map(lk => `
+                <button type="button" onclick="jumpToRefList('${lk.section}','${lk.filterEl || ''}','${lk.cat || ''}')" class="pixar-btn bg-white text-[#225775] border-[#B8DDF2] px-3 py-1.5 text-[11px]">${lk.label} ↘</button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
         ${nearBar()}
       `;
       dayPanesEl.appendChild(pane);
     });
+
+    window.jumpToRefList = function(sectionId, filterElId, cat) {
+      if (filterElId && cat) {
+        const fEl = document.getElementById(filterElId);
+        if (fEl) {
+          const btn = Array.from(fEl.querySelectorAll('button')).find(b => b.dataset.cat === cat);
+          if (btn) btn.click();
+        }
+      }
+      const sec = document.getElementById(sectionId);
+      if (sec) {
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (typeof showToast === 'function') {
+          showToast(cat ? '已滑動至「' + cat + '」參考清單' : '已滑動至參考清單');
+        }
+      }
+    };
 
     let curDay = 'd24';
     function switchDay(dayId) {
@@ -3544,6 +3594,11 @@
       { status: 'closed', badge: '<i class="ic ic-ban"></i> 休館避雷（不白跑）', title: '石川縣立圖書館', info: '官方公告 2026/12/21 至 2027/1/25 因系統更新長期休館，本次旅程不安排入館，留待下次再訪。', map: 'https://www.google.com/maps/search/?api=1&query=石川県立図書館', site: 'https://www.library.pref.ishikawa.lg.jp/contents/guidance/index.html' },
       { status: 'open', badge: '<i class="ic ic-check"></i> 12/28 確認開放', title: '兼六園 ＆ 金澤城公園', info: '冬季兼六園 08:00–17:00（最後入園 16:30）；金澤城公園 08:00–17:00（室內設施至 16:30）。', map: 'https://www.google.com/maps/search/?api=1&query=兼六園', site: 'https://shiro-niwa.pref.ishikawa.lg.jp/t_chinese/info.html' },
       { status: 'open', badge: '<i class="ic ic-check"></i> 12/28 預計營業', title: '近江町市場', info: '約 170 店，多數約 09:00–17:00，各店休日不同；年始 1/1–1/3 多休。排在 12/28（週一）10:30。', map: 'https://www.google.com/maps/search/?api=1&query=近江町市場', site: 'https://ohmicho-ichiba.com/' },
+      { status: 'check', badge: '<i class="ic ic-pin"></i> 順路參考（12/27–28 開放）', title: '石浦神社（兼六園・21世紀美術館旁）', info: '金澤最古老神社，參拜自由、社務所 09:00–16:00 無休。有紅色鳥居隧道與人氣水玉點點御守，逛兼六園時步行 2 分鐘可順路看看。', map: 'https://www.google.com/maps/search/?api=1&query=石浦神社+金沢', site: 'https://www.ishiura.jp/' },
+      { status: 'check', badge: '<i class="ic ic-clock"></i> 順路參考（需預約・12/27–28 開放）', title: '妙立寺（忍者寺）', info: '冬季 09:00–16:00（僅 1/1–1/2 休），滿佈暗門、隱藏樓梯與機關的江戶奇寺。採完全預約制，有興趣可提前電話 076-241-0888 或請酒店協助預約。', map: 'https://www.google.com/maps/search/?api=1&query=妙立寺+忍者寺+金沢', site: 'http://www.myouryuji.or.jp/' },
+      { status: 'check', badge: '<i class="ic ic-pin"></i> 順路參考（12/27–28 開放）', title: '金澤蓄音器館（尾張町）', info: '10:00–17:30（年末年始 12/29–1/3 休館，12/27–28 均開館）。館內收藏數百台古董留聲機，每日定時現場播放黑膠原音，就在往東茶屋街途中。', map: 'https://www.google.com/maps/search/?api=1&query=金沢蓄音器館', site: 'https://www.kanazawa-museum.jp/chikuonki/' },
+      { status: 'check', badge: '<i class="ic ic-alert"></i> 順路參考（僅 12/27 週日開）', title: '柳宗理記念デザイン研究所', info: '免費入館（09:30–17:00），展示日本工業設計大師柳宗理經典蝴蝶凳與餐具。注意週一（12/28）及年末年始休館，有空再排 12/27（日）。', map: 'https://www.google.com/maps/search/?api=1&query=柳宗理記念デザイン研究所', site: 'https://www.kanazawa-bidai.ac.jp/yanagi/' },
+      { status: 'check', badge: '<i class="ic ic-map"></i> 延伸參考（能登半島・距金澤較遠）', title: '和倉溫泉・能登ミルク・湯っ足りパーク・花嫁のれん館・能登機場寶可夢', info: '老辣妹影片中段介紹的能登復興景點（寶可夢足湯、能登牛奶義式雪糕、花嫁暖簾館、能登機場／穴水站寶可夢設施），距金澤市區單程約 1.5–2 小時，留作下次北陸再訪口袋名單。', map: 'https://www.google.com/maps/search/?api=1&query=和倉温泉+湯っ足りパーク', site: 'https://www.wakura.or.jp/' },
       { status: 'ny', badge: '<i class="ic ic-torii"></i> 元旦 1/1 照常開放', title: '橫濱紅磚倉庫・World Porters・山下公園', info: '安排於 12/31 晚與 1/1 全日；紅磚倉庫與 World Porters 元旦均照常營業，不怕摸門釘。', map: 'https://www.google.com/maps/search/?api=1&query=横浜赤レンガ倉庫', site: 'https://www.yokohama-akarenga.jp/' }
     ];
 
@@ -3575,7 +3630,9 @@
       { tags: ['金澤'], title: '魚河岸食堂・中央市場店', badge: '<i class="ic ic-star"></i> 12/28 晚餐', hours: '午餐 11:00–14:30／晚餐 17:00–21:00（LO 20:30），全年無休，只收現金', desc: '當季「喉黑魚」及季節限定「香箱蟹」（依當日供應），晚上較車站店空曠。12/28 排晚餐，建議先預約（076-213-5428）；由金澤站搭的士，或巴士到「西念西」再走約 4 分鐘。', site: 'https://kanazawa-ichibadori.com/shop/61/', map: 'https://www.google.com/maps/search/?api=1&query=魚がし食堂中央市場店金沢' },
       { tags: ['金澤'], title: 'SAKE 食堂 by 農口尚彦研究所', badge: '<i class="ic ic-star"></i> 必喝國寶清酒', hours: '09:00–23:00（1/1 休館，排 12/28）', desc: '金澤站「あんと西」1F，JR 閘口步行 1 分鐘。提供人類國寶釀酒師清酒單杯、試飲組合與購酒。', site: 'https://noguchi-naohiko.co.jp/shop_dining', map: 'https://www.google.com/maps/search/?api=1&query=SAKE食堂by農口尚彦研究所' },
       { tags: ['金澤'], title: '近江町市場海鮮丼 ＆ 金澤關東煮', badge: '<i class="ic ic-star"></i> 12/28 10:30', hours: '約 09:00–17:00（各店不同，1/1–1/3 多休）', desc: '山さん寿司、市之藏海鮮丼；晚上可於金澤站周邊品嚐車麩、赤卷、蘿蔔與蟹面金澤關東煮。', site: 'https://www.kanazawa-kankoukyoukai.or.jp/omicho', map: 'https://www.google.com/maps/search/?api=1&query=近江町市場' },
-      { tags: ['金澤'], title: '東茶屋街金箔甜品・加賀棒茶', badge: '散步甜點', hours: '約 10:00–17:00', desc: '金箔冰淇淋、加賀棒茶甜品與手工和菓子，逛傳統工藝店時最適合分享。', site: 'https://www.google.com/maps/search/?api=1&query=ひがし茶屋街金箔ソフト', map: 'https://www.google.com/maps/search/?api=1&query=ひがし茶屋街金箔ソフト' },
+      { tags: ['金澤'], title: 'もりもり寿し 近江町店', badge: '參考口袋名單', ref: true, hours: '08:00–16:30（LO 16:20），無休｜近江町いちば館 1F', desc: '北陸超人氣迴轉壽司！新鮮喉黑魚、甘蝦、白蝦與北陸五點盛。若 12/28 想吃建議一進近江町市場先抽號碼牌。', site: 'https://ohmicho-ichiba.com/gourmet/shop73401/', map: 'https://www.google.com/maps/search/?api=1&query=もりもり寿し+近江町店' },
+      { tags: ['金澤'], title: '麺屋大河（金澤站前味噌拉麵百名店）', badge: '參考口袋名單', ref: true, hours: '11:30–14:30／17:30–22:00（通常週一公休，適合 12/26–27）', desc: '離飯店 Daiwa Roynet MIYABI 步行僅約 5 分鐘！鐵鍋大火炒香濃厚味噌湯頭配能登豚叉燒，入座先奉上一杯暖胃生薑汁。', site: 'https://www.kanazawa-kankoukyoukai.or.jp/article/detail_578.html', map: 'https://www.google.com/maps/search/?api=1&query=麺屋大河+金沢' },
+      { tags: ['金澤'], title: '箔一 東山店 ＆ 烏鶏庵 金澤東山店（金箔雪糕）', badge: '參考口袋名單', ref: true, hours: '09:30–17:00（依各店冬季公告）', desc: '東茶屋街散步可參考：「箔一」整張金箔霜淇淋；「烏鶏庵」濃郁烏骨雞蛋金箔雪糕與金箔蜂蜜蛋糕（適合買伴手禮）。', site: 'https://kanazawa.hakuichi.co.jp/', map: 'https://www.google.com/maps/search/?api=1&query=烏鶏庵+金沢東山店' },
       { tags: ['橫濱'], title: '萬珍樓點心舗（橫濱中華街）', badge: '<i class="ic ic-torii"></i> 1/1 元旦確認營業', ny: true, hours: '官方公告 2027/1/1–1/3 08:00–22:00', desc: '廣東點心及港式飲茶，元旦首選午餐！元旦人流較多建議早少少到。', site: 'https://www.manchinro.com/2026/', map: 'https://www.google.com/maps/search/?api=1&query=萬珍樓點心舗横浜中華街' },
       { tags: ['橫濱'], title: '鵬天閣新館（燒小籠包）＆ 菜香新館', badge: '中華街名店', hours: '元旦營業請當天確認', desc: '鵬天閣爆汁煎香燒小籠包適合邊逛邊吃；菜香新館適合坐下慢享手工粵式點心。', site: 'https://www.houtenkaku.com/', map: 'https://www.google.com/maps/search/?api=1&query=鵬天閣新館横浜中華街' },
       { tags: ['東京'], title: '新宿高島屋／LUMINE／PARCO 餐飲層', badge: '購物免跨區', hours: '11:00–22:00（12/31 提早關門）', desc: '12/29–30 購物日直接在商場餐飲樓層吃炸豬排、拉麵、壽司，把時間全留給逛街！', site: 'https://www.takashimaya.co.jp/shinjuku/', map: 'https://www.google.com/maps/search/?api=1&query=新宿高島屋' },
@@ -3591,6 +3648,13 @@
       { tags: ['橫濱元旦'], title: '三井アウトレットパーク 横浜ベイサイド', badge: '<i class="ic ic-star"></i> 1/1 outlet', hours: '營業時間請看官網（歷年元旦有營業）', desc: '日本品牌 outlet，1/1 初売り與福袋。距關內約 40–60 分鐘。', site: 'https://www.google.com/search?q=三井アウトレットパーク横浜ベイサイド+営業時間', map: 'https://www.google.com/maps/search/?api=1&query=三井アウトレットパーク横浜ベイサイド' },
       { tags: ['橫濱元旦', '古著與家居選物'], title: '橫濱 World Porters（3F 古著專區）＆ 紅磚倉庫', badge: '<i class="ic ic-torii"></i> 1/1 元旦照常營業', ny: true, hours: '1/1 元旦 10:30 起照常營業！', desc: '元旦必逛不踩雷！World Porters 3F 集結大型復古二手專區與生活選物，紅磚倉庫亦有元旦市集。', site: 'https://www.yim.co.jp/', map: 'https://www.google.com/maps/search/?api=1&query=横浜ワールドポーターズ' },
       { tags: ['橫濱元旦', '古著與家居選物'], title: 'MARK IS 港未來・youth vintage・元町 Butter Vintage', badge: '12/31 橫濱選物古著', hours: '留意 12/31 除夕多數 18:00 提早關門', desc: 'MARK IS 集結日系家居選物，關內 youth vintage 與元町 Butter Vintage 則是橫濱超人氣復古二手店。', site: 'https://www.mec-markis.jp/mm/', map: 'https://www.google.com/maps/search/?api=1&query=MARK+IS+みなとみらい' },
+      { tags: ['金澤日潮選物', '古著與家居選物'], title: 'Phats Square（PHAETON KANAZAWA・OLD JOE STORE・Leto）', badge: '參考口袋名單', ref: true, hours: '南町 3-34（香林坊旁）｜OLD JOE 11:00–18:00（週三休）；部分樓層火水木休、11:00–15:00（建議下午 3 點前先逛，年末年始看 IG）', desc: '石川傳奇選物團隊打造，由香林坊老字號和菓子屋整棟改建！1F 女裝 Leto、2F PHAETON 金澤店與 OLD JOE 專賣店，集結經典日系復古與設計師品牌；旁長町せせらぎ通り還有同體系香氛屋 PHAETON FRAGRANCE HOUSE。', site: 'https://store.phaeton-co.com/blogs/stores', map: 'https://www.google.com/maps/search/?api=1&query=Phats+Square+金沢市南町3-34' },
+      { tags: ['金澤日潮選物', '古著與家居選物'], title: 'FUDGE UP NOTHING（片町選物・古著・音樂）', badge: '參考口袋名單', ref: true, hours: '片町 1-3-31 1F｜12:00–19:00（週六至 20:00）｜週二公休（12/27–28 正常，年末年始看 IG）', desc: '2011 年創立的金澤代表名店，將新銳日牌（YOKO SAKAMOTO、Product Twelve、ESSAY、barbell object、Antwort）、精選古著、球鞋、陶器與黑膠音樂巧妙共存在極簡空間裡。', site: 'https://fudgeupnothing.com/', map: 'https://www.google.com/maps/search/?api=1&query=FUDGE+UP+NOTHING+金沢' },
+      { tags: ['金澤日潮選物', '古著與家居選物'], title: 'PAN KANAZAWA（裏竪町人氣選物店）', badge: '參考口袋名單', ref: true, hours: '竪町 4-3｜12:00–19:00｜週三公休（12/27–28 正常，年末年始看 IG）', desc: '位在裏竪町商店街、附閣樓設計與音樂社群氛圍的人氣選物店！精選 ANCELLM、AMOMENTO、ARTE ANTWERP、HIKING PATROL 等高感度日韓歐美街頭與設計師品牌。', site: 'https://pan-kanazawa.com/', map: 'https://www.google.com/maps/search/?api=1&query=PAN+金沢市竪町4-3' },
+      { tags: ['金澤日潮選物', '古著與家居選物'], title: 'Transistor（竪町日潮經典選物）', badge: '參考口袋名單', ref: true, hours: '竪町 16 HOUSE1991 1F｜12:00–20:00｜週三公休（12/27–28 正常，年末年始看 IG）', desc: '就在 PAN 步行 1–2 分鐘處！深耕金澤的質感日牌選物店，主力販售 nonnative、MARKAWARE、AUBERGE、CCU 皮革與 CONVERSE ADDICT 等高完成度日系單品與別注款。', site: 'https://tran-sis-tor.com/', map: 'https://www.google.com/maps/search/?api=1&query=Transistor+金沢市竪町16' },
+      { tags: ['金澤日潮選物', '古著與家居選物'], title: 'Taine（里見町百年町家選物店）', badge: '參考口袋名單', ref: true, hours: '里見町 12（近新竪町・兼六園）｜12:00–19:00｜週二・三公休（12/27–28 正常，年末年始看 IG）', desc: '藏身靜謐住宅巷弄的百年古民家選物店，窗外可見雅緻日式庭園！由品味夫妻主理，精選舒適耐穿的日常設計師服飾（UNDECORATED 等）、作家器皿與生活選物，離 21 世紀美術館與兼六園步行即達。', site: 'https://www.google.com/search?q=Taine+金沢+里見町', map: 'https://www.google.com/maps/search/?api=1&query=Taine+金沢市里見町12' },
+      { tags: ['金澤工藝', '古著與家居選物'], title: '八百萬本舗（尾張町選物・百萬先生的家）', badge: '參考口袋名單', ref: true, hours: '10:00–18:00｜尾張町 2-14-20（近江町往東茶屋街途中）', desc: '昭和老五金行改建的質感町家選物商場！集結石川各地職人工藝、九谷燒生活器皿、在地名產，還能打卡石川吉祥物「ひゃくまんさん（百萬先生）」的家。', site: 'https://www.yaoyoroz-honpo.com/', map: 'https://www.google.com/maps/search/?api=1&query=八百萬本舗+金沢' },
+      { tags: ['金澤工藝', '古著與家居選物'], title: '金箔屋さくだ 本店（金箔工藝・貼金箔體驗）', badge: '參考口袋名單', ref: true, hours: '09:00–17:00（年末年始無休）｜東山 1-3-27', desc: '東茶屋街老字號金箔專門店，可買金箔保養品、筷子與小物，還可預約金箔貼畫體驗並參觀著名的純金箔廁所！', site: 'https://goldleaf-sakuda.jp/', map: 'https://www.google.com/maps/search/?api=1&query=金箔屋さくだ+本店' },
       { tags: ['金澤工藝', '古著與家居選物'], title: '金澤傳統工藝（金澤しつらえ・九谷燒・輪島漆器・水引）', badge: '<i class="ic ic-star"></i> 12/28 必買工藝', hours: '東茶屋街及市內專門店（約 10:00–17:30）', desc: '挑選精緻九谷燒餐具、輪島塗筷碗（石田漆器店）與金澤水引（自遊花人）作為蜜月紀念家居品！', site: 'https://kanazawa.hakuichi.co.jp/shop/kanazawa-shitsurae.php', map: 'https://www.google.com/maps/search/?api=1&query=金澤しつらえ' }
     ];
 
@@ -3617,6 +3681,8 @@
               <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
                 ${it.ny
                   ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#BFE4C8] text-[#1D542E]">${it.badge}</span>`
+                  : it.ref
+                  ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#E6F3FA] text-[#225775]">${it.badge}</span>`
                   : `<span class="must-badge">${it.badge}</span>`}
                 ${it.tags.map((t) => `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF5E4] text-[#8C6323]">${t}</span>`).join('')}
               </div>
@@ -3635,7 +3701,7 @@
     }
 
     mountFilterGrid('foodFilters', 'foodGrid', FOOD_ITEMS, ['全部', '金澤', '橫濱', '東京', '草津']);
-    mountFilterGrid('shopFilters', 'shopGrid', SHOP_ITEMS, ['全部', '新宿 LUMINE EST', '原宿澀谷', '橫濱元旦', '古著與家居選物', '金澤工藝']);
+    mountFilterGrid('shopFilters', 'shopGrid', SHOP_ITEMS, ['全部', '新宿 LUMINE EST', '原宿澀谷', '橫濱元旦', '古著與家居選物', '金澤日潮選物', '金澤工藝']);
 
     /* ========================================================================
        9. 雙人旅途記帳本 (#budget) — 支援雙幣、分攤細分、編輯、復原刪除、自動帶入日期
