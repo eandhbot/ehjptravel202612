@@ -1362,17 +1362,44 @@
       overflow-x: clip;
     }
 
+    /* 放大字體比例，手機閱讀更舒適（兼容各尺寸 iPhone / iPhone Duo / 摺疊機） */
+    :root {
+      --text-xs: 0.84rem;
+      --text-sm: 0.96rem;
+      --text-base: 1.06rem;
+      --text-lg: 1.18rem;
+      --text-xl: 1.32rem;
+    }
+
     body {
       margin: 0;
       font-family: "Huninn", "Noto Sans TC", sans-serif;
       background-color: var(--paper);
       color: var(--ink);
       overflow-x: clip;
-      line-height: 1.6;
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      line-height: 1.65;
+      min-height: 100dvh;
+      padding-top: env(safe-area-inset-top);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: calc(108px + env(safe-area-inset-bottom));
     }
 
-    /* 固定底部選單：純淨微透明奶油白底色 + 單層輕影，絕不用 backdrop-filter */
+    /* 防止 iOS Safari 點擊輸入框自動縮放 */
+    input, select, textarea {
+      font-size: 16px;
+    }
+
+    /* App 分頁模式：每次只顯示當前分頁，告別一頁過超長捲動 */
+    .app-page {
+      display: none;
+    }
+    .app-page.active {
+      display: block;
+      animation: dayPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* 固定底部選單：放大圖示與字體 + 全面兼容 iPhone 安全區與雙螢幕 */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -1382,21 +1409,29 @@
       background-color: rgba(255, 253, 247, 0.98);
       border-top: 2px solid var(--border-soft);
       box-shadow: 0 -4px 14px rgba(58, 46, 38, 0.09);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
       padding-bottom: env(safe-area-inset-bottom);
+    }
+    #navLinks {
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
     }
     .bottom-nav-pill {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      min-width: 60px;
-      padding: 6px 10px;
+      gap: 3px;
+      min-width: 66px;
+      min-height: 52px;
+      padding: 7px 10px;
       border-radius: 16px;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       line-height: 1.15;
       flex-shrink: 0;
+      scroll-snap-align: center;
       transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
     }
     .bottom-nav-pill:active {
@@ -1404,7 +1439,7 @@
     }
     .bottom-nav-pill .ic,
     .bottom-nav-pill .nav-glyph {
-      font-size: 16px;
+      font-size: 20px;
       line-height: 1;
       margin-bottom: 1px;
     }
@@ -1624,7 +1659,7 @@
     .toast-pill {
       position: fixed;
       left: 50%;
-      bottom: calc(86px + env(safe-area-inset-bottom));
+      bottom: calc(96px + env(safe-area-inset-bottom));
       transform: translate3d(-50%, 16px, 0);
       background-color: #3A2E26;
       color: #FFFDF7;
@@ -1659,7 +1694,7 @@
       animation: none !important;
       transition: none !important;
     }
-  .ic{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.18em;background-color:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain}
+  .ic{display:inline-block;width:1.22em;height:1.22em;vertical-align:-.2em;background-color:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain}
 .ic-pin{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E")}
 .ic-star{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='black' d='M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='black' d='M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'/%3E%3C/svg%3E")}
 .ic-walk{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13' cy='4.5' r='2'/%3E%3Cpath d='M12 8l-3 4 3 2v6M12 8l3 3 3 1M9 12l-2 4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13' cy='4.5' r='2'/%3E%3Cpath d='M12 8l-3 4 3 2v6M12 8l3 3 3 1M9 12l-2 4'/%3E%3C/svg%3E")}
@@ -1754,7 +1789,7 @@
   <main class="max-w-4xl mx-auto px-3.5 sm:px-5 pt-4 space-y-8">
 
     <!-- ==================== 1. 首頁區塊 (#home) ==================== -->
-    <section id="home" class="space-y-4">
+    <section id="home" class="app-page active space-y-4">
       <!-- 主視覺 Pixar 漸層立體全景卡片 -->
       <div id="heroVisualCard" class="pixar-card overflow-hidden">
         <!-- 原創 Pixar 繪本全景 SVG（完全不使用任何 <filter> 標籤，純漸層＋柔和色塊立體感） -->
@@ -2089,7 +2124,7 @@
     </section>
 
     <!-- ==================== 2. 10 日互動行程 (#itinerary) ==================== -->
-    <section id="itinerary" class="space-y-4">
+    <section id="itinerary" class="app-page space-y-4">
       <div class="px-1">
         <h2 class="text-xl sm:text-2xl font-black"><i class="ic ic-calendar"></i> 每日詳細行程</h2>
         <p class="text-xs text-[#76675D]">點擊日期彈跳切換・內含最遲出門時間、Open-Meteo 即時天氣、5 鍵工具列與取票彈窗</p>
@@ -2103,7 +2138,7 @@
     </section>
 
     <!-- ==================== 3. 景點開放核對總覽 (#places) ==================== -->
-    <section id="places" class="space-y-4">
+    <section id="places" class="app-page space-y-4">
       <div class="px-1">
         <h2 class="text-xl sm:text-2xl font-black"><i class="ic ic-pin"></i> 景點開放核對總覽</h2>
         <p class="text-xs text-[#76675D]">已逐一核對年末年始開放狀態與長期休館避雷資訊</p>
@@ -2112,7 +2147,7 @@
     </section>
 
     <!-- ==================== 4. 美食推薦 (#food) ==================== -->
-    <section id="food" class="space-y-4">
+    <section id="food" class="app-page space-y-4">
       <div class="px-1">
         <h2 class="text-xl sm:text-2xl font-black"><i class="ic ic-food"></i> 精選美食指南</h2>
         <p class="text-xs text-[#76675D]">單手按地區篩選・涵蓋魚河岸食堂喉黑魚香箱蟹、農口尚彥清酒與元旦確定營業點心舗</p>
@@ -2122,7 +2157,7 @@
     </section>
 
     <!-- ==================== 5. 購物與古著選物指南 (#shopping) ==================== -->
-    <section id="shopping" class="space-y-4">
+    <section id="shopping" class="app-page space-y-4">
       <div class="px-1">
         <h2 class="text-xl sm:text-2xl font-black"><i class="ic ic-bag"></i> 逛街・家居選物・復古古著指南</h2>
         <p class="text-xs text-[#76675D]">收錄新宿 LUMINE EST、原宿 BEAMS BOY＆貓街古著、橫濱元旦商場與金澤傳統工藝</p>
@@ -2132,7 +2167,7 @@
     </section>
 
     <!-- ==================== 6. 車票中心 (#tickets) ==================== -->
-    <section id="tickets" class="space-y-4">
+    <section id="tickets" class="app-page space-y-4">
       <div class="px-1">
         <h2 class="text-xl sm:text-2xl font-black"><i class="ic ic-ticket"></i> 車票與取票中心</h2>
         <p class="text-xs text-[#76675D]">12/24 一到達大車站就拎晒所有已訂 JR 實體票，一鍵複製預訂編號</p>
@@ -2239,7 +2274,7 @@
     </section>
 
     <!-- ==================== 7. 雙人旅途記帳本 (#budget) ==================== -->
-    <section id="budget" class="space-y-4">
+    <section id="budget" class="app-page space-y-4">
       <div class="flex items-center justify-between flex-wrap gap-2 px-1">
         <div>
           <h2 class="text-xl sm:text-2xl font-black"><i class="ic ic-coins"></i> 雙人旅途記帳本</h2>
@@ -2464,7 +2499,7 @@
     </section>
 
     <!-- ==================== 8. Miss 車救急中心 (#sos) ==================== -->
-    <section id="sos" class="space-y-4">
+    <section id="sos" class="app-page space-y-4">
       <div class="px-1">
         <h2 class="text-xl sm:text-2xl font-black"><i class="ic ic-siren"></i> Miss 車救急中心（SOS）</h2>
         <p class="text-xs text-[#76675D]">即時查詢運行狀況與轉乘替代路線・4 大高風險情境 Step 1–3 實戰步驟</p>
@@ -2487,7 +2522,7 @@
     </section>
 
     <!-- ==================== 9. 出發前待辦與行李清單 (#checklist) ==================== -->
-    <section id="checklist" class="space-y-4">
+    <section id="checklist" class="app-page space-y-4">
       <div class="px-1">
         <h2 class="text-xl sm:text-2xl font-black"><i class="ic ic-check"></i> 出發前待辦與行李清單</h2>
         <p class="text-xs text-[#76675D]">打勾進度自動保存在目前裝置的瀏覽器，亦可隨時新增自訂項目</p>
@@ -2526,7 +2561,7 @@
     </section>
 
     <!-- ==================== 10. 實用資訊、緊急電話與穿搭參考 (#useful) ==================== -->
-    <section id="useful" class="space-y-4">
+    <section id="useful" class="app-page space-y-4">
       <div class="px-1">
         <h2 class="text-xl sm:text-2xl font-black">ℹ 實用官方連結・緊急電話・冬日穿搭</h2>
         <p class="text-xs text-[#76675D]">常用旅遊官網、24 小時熱線與分區保暖建議</p>
@@ -2802,7 +2837,15 @@
     const navPills = [...document.querySelectorAll('.nav-pill')];
     const navContainer = document.getElementById('navLinks');
     const sectionIds = ['home', 'itinerary', 'places', 'food', 'shopping', 'tickets', 'budget', 'sos', 'checklist', 'useful'];
-    function setActiveNav(id) {
+    let curPage = 'home';
+
+    function showPage(id, opts) {
+      if (!sectionIds.includes(id)) id = 'home';
+      curPage = id;
+      sectionIds.forEach((sid) => {
+        const sec = document.getElementById(sid);
+        if (sec) sec.classList.toggle('active', sid === id);
+      });
       navPills.forEach((pill) => {
         const active = pill.dataset.target === id;
         pill.className = active
@@ -2813,21 +2856,35 @@
           navContainer.scrollLeft = Math.max(0, targetScroll);
         }
       });
+      if (!opts || opts.scrollTop !== false) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
     }
-    navPills.forEach((pill) => {
-      pill.addEventListener('click', () => setActiveNav(pill.dataset.target));
-    });
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        setActiveNav(entry.target.id);
-      });
-    }, { rootMargin: '-20% 0px -68% 0px' });
+    window.showPage = showPage;
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) sectionObserver.observe(el);
+    navPills.forEach((pill) => {
+      pill.addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage(pill.dataset.target);
+      });
     });
+
+    /* 攔截頁內所有指向 10 大分頁的連結（例如首頁快速捷徑），自動切換分頁 */
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.classList.contains('nav-pill')) return;
+      const tid = a.getAttribute('href').slice(1);
+      if (sectionIds.includes(tid)) {
+        e.preventDefault();
+        showPage(tid);
+      }
+    });
+
+    /* 若網址帶有特定分頁 hash（非 merge/gist 同步連結），自動切到該分頁 */
+    (function initHashPage() {
+      const h = (location.hash || '').slice(1);
+      if (sectionIds.includes(h)) showPage(h, { scrollTop: false });
+    })();
 
     /* ========================================================================
        4. 10 幅每日專屬 Pixar 繪本漸層 SVG 橫幅（零 <filter>、零背景空轉動畫）
@@ -3351,7 +3408,7 @@
       j1:{1:B(`三井アウトレットパーク 横浜ベイサイド`,`三井アウトレットパーク 横浜ベイサイド 神奈川県横浜市金沢区`,`在 Google Maps 選「公共交通」從 OMO7 導航，2027 年營業時間請看官網。`,`目的地`),3:B(`關內站（JR 根岸線）`,`JR関内駅 神奈川県横浜市中区`,`搭往東京方向的京濱東北線到品川，再轉山手線「內回り」2 站到五反田；請用 Yahoo!乗換案内確認當日車次。`)},
       j2:{2:B(`品川站 Narita Express 月台`,`JR品川駅 東京都港区`,`五反田搭山手線「外回り」2 站到品川，在電子看板找「成田エクスプレス 成田空港」；指定席要先買好（1/2 收假高峰易滿）。`),3:B(`成田機場第2航廈 國泰航空櫃檯`,`成田国際空港 第2ターミナル 千葉県成田市`,`N'EX 要在「成田空港第2・第3ターミナル」站下車（會先於第1航廈停靠），別坐過站；出站跟「Terminal 2」標示。`)}
     };
-    function boardHtml(d,i){const b=(BOARD[d]||{})[i];if(!b)return '';return `<div class="mt-2 p-2.5 rounded-2xl bg-[#ECF9F0] border-2 border-[#A7DAB4] text-xs"><div class="font-black text-[#1D542E]"><i class="ic ic-pin"></i> ${b.l||'上車／集合地點'}：${b.n}</div><div class="text-[#3A2E26] mt-1 leading-relaxed">${b.h}</div><div class="flex flex-wrap gap-1.5 mt-2"><a href="${gm(b.q)}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#CFEAF7] text-[#225775] px-2 py-0.5 text-[10px]"><i class="ic ic-map"></i> 開地圖</a><a href="${gn(b.q)}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#BFE4C8] text-[#1D542E] px-2 py-0.5 text-[10px]"><i class="ic ic-walk"></i> 從我的位置導航</a><button type="button" onclick="copyText('${b.q}','日文地名')" class="pixar-btn bg-[#FFD36E] text-[#573605] px-2 py-0.5 text-[10px]"><i class="ic ic-copy"></i> 複製日文地名</button></div></div>`;}
+    function boardHtml(d,i){const b=(BOARD[d]||{})[i];if(!b)return '';return `<div class="mt-2.5 p-3 rounded-2xl bg-[#ECF9F0] border-2 border-[#A7DAB4] text-xs"><div class="font-black text-[#1D542E]"><i class="ic ic-pin"></i> ${b.l||'上車／集合地點'}：${b.n}</div><div class="text-[#3A2E26] mt-1 leading-relaxed">${b.h}</div><div class="flex flex-wrap gap-2 mt-2.5"><a href="${gm(b.q)}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#CFEAF7] text-[#225775] px-3 py-1.5 text-xs"><i class="ic ic-map"></i> 開地圖</a><a href="${gn(b.q)}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#BFE4C8] text-[#1D542E] px-3 py-1.5 text-xs"><i class="ic ic-walk"></i> 從我的位置導航</a><button type="button" onclick="copyText('${b.q}','日文地名')" class="pixar-btn bg-[#FFD36E] text-[#573605] px-3 py-1.5 text-xs"><i class="ic ic-copy"></i> 複製日文</button></div></div>`;}
     const SPOT_MAP={
       d25:{2:'草津温泉 湯畑 群馬県吾妻郡草津町',3:'西の河原公園 群馬県吾妻郡草津町'},
       d26:{3:'軽井沢駅 北口 長野県軽井沢町',5:'ダイワロイネットホテル金沢MIYABI 石川県金沢市'},
@@ -3363,7 +3420,7 @@
       j1:{0:'OMO7横浜 by 星野リゾート 神奈川県横浜市中区',2:'三井アウトレットパーク 横浜ベイサイド 神奈川県横浜市金沢区',4:'横浜ワールドポーターズ 神奈川県横浜市中区'},
       j2:{0:'JR東日本ホテルメッツ プレミア 五反田 東京都品川区',1:'ルミネエスト新宿 東京都新宿区'}
     };
-    function spotMapHtml(d,i){const q=(SPOT_MAP[d]||{})[i];if(!q)return '';return `<div class="flex flex-wrap gap-1.5 mt-1.5"><a href="${gm(q)}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#CFEAF7] text-[#225775] px-2.5 py-0.5 text-[10px]"><i class="ic ic-pin"></i> 景點地圖</a><a href="${gn(q)}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#ECF9F0] text-[#1D542E] px-2.5 py-0.5 text-[10px]"><i class="ic ic-walk"></i> 導航去這裡</a></div>`;}
+    function spotMapHtml(d,i){const q=(SPOT_MAP[d]||{})[i];if(!q)return '';return `<div class="flex flex-wrap gap-2 mt-2"><a href="${gm(q)}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#CFEAF7] text-[#225775] px-3 py-1 text-xs"><i class="ic ic-pin"></i> 景點地圖</a><a href="${gn(q)}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#ECF9F0] text-[#1D542E] px-3 py-1 text-xs"><i class="ic ic-walk"></i> 導航去這裡</a><button type="button" onclick="copyText('${q}','日文地名')" class="pixar-btn bg-[#FFF2CC] text-[#573605] px-3 py-1 text-xs"><i class="ic ic-copy"></i> 複製日文</button></div>`;}
     
     const DDATE={d24:'2026-12-24',d25:'2026-12-25',d26:'2026-12-26',d27:'2026-12-27',d28:'2026-12-28',d29:'2026-12-29',d30:'2026-12-30',d31:'2026-12-31',j1:'2027-01-01',j2:'2027-01-02'};
     const ROUTE={
@@ -3507,6 +3564,7 @@
     });
 
     window.jumpToRefList = function(sectionId, filterElId, cat) {
+      if (typeof showPage === 'function') showPage(sectionId);
       if (filterElId && cat) {
         const fEl = document.getElementById(filterElId);
         if (fEl) {
@@ -3514,12 +3572,8 @@
           if (btn) btn.click();
         }
       }
-      const sec = document.getElementById(sectionId);
-      if (sec) {
-        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        if (typeof showToast === 'function') {
-          showToast(cat ? '已滑動至「' + cat + '」參考清單' : '已滑動至參考清單');
-        }
+      if (typeof showToast === 'function') {
+        showToast(cat ? '已切換至「' + cat + '」參考清單' : '已切換至參考清單');
       }
     };
 
@@ -3598,6 +3652,14 @@
     /* ========================================================================
        7. 景點開放核對總覽 (#places)
     ======================================================================== */
+    window.copyMapJp = function(url) {
+      try {
+        const u = new URL(url);
+        const q = u.searchParams.get('query') || u.searchParams.get('destination') || '';
+        if (q) copyText(q, '日文地名');
+      } catch (e) {}
+    };
+
     const PLACES_ITEMS = [
       { status: 'open', badge: '<i class="ic ic-check"></i> 12/27 確認開放', title: '高岡童話之森公園（多啦A夢空地）', info: '戶外空地 3 條水泥管終日免費開放；室內館 09:00–17:00（12/27 週日照常開放）。', map: 'https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E5%B2%A1%E3%81%8A%E3%81%A8%E3%81%8E%E3%81%AE%E6%A3%AE%E5%85%AC%E5%9C%92%20%E5%AF%8C%E5%B1%B1%E7%9C%8C%E9%AB%98%E5%B2%A1%E5%B8%82', site: 'https://terrace-takaoka.jp/' },
       { status: 'open', badge: '<i class="ic ic-check"></i> 12/27 確認開放', title: '藤子・F・不二雄故鄉畫廊', info: '高岡市美術館 2F，09:30–17:00（最後入館 16:30）。12/29–1/3 休館，行程排 12/27 完美避開！', map: 'https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E5%B2%A1%E5%B8%82%20%E8%97%A4%E5%AD%90%E3%83%BBF%E3%83%BB%E4%B8%8D%E4%BA%8C%E9%9B%84%E3%81%B5%E3%82%8B%E3%81%95%E3%81%A8%E3%82%AE%E3%83%A3%E3%83%A9%E3%83%AA%E3%83%BC', site: 'https://fujiko-artgallery.jp/access.html' },
@@ -3627,9 +3689,10 @@
             <h3 class="font-black text-base text-[#3A2E26]">${p.title}</h3>
             <p class="text-xs text-[#6E5F54] mt-1 leading-relaxed">${p.info}</p>
           </div>
-          <div class="flex flex-wrap gap-2 pt-1">
-            <a href="${p.map}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#CFEAF7] text-[#225775] px-3 py-1.5 text-[11px]"><i class="ic ic-pin"></i> Google Maps</a>
-            <a href="${p.site}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#E5DFF8] text-[#4C3B82] px-3 py-1.5 text-[11px]"><i class="ic ic-globe"></i> 官方資訊</a>
+          <div class="flex flex-wrap gap-2 pt-1.5">
+            <a href="${p.map}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#CFEAF7] text-[#225775] px-3 py-1.5 text-xs"><i class="ic ic-pin"></i> Google Maps</a>
+            <button type="button" onclick="copyMapJp('${p.map}')" class="pixar-btn bg-[#FFF2CC] text-[#573605] px-3 py-1.5 text-xs"><i class="ic ic-copy"></i> 複製日文</button>
+            <a href="${p.site}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#E5DFF8] text-[#4C3B82] px-3 py-1.5 text-xs"><i class="ic ic-globe"></i> 官方資訊</a>
           </div>
         </div>
       `;
@@ -3702,9 +3765,10 @@
               <p class="text-[11px] font-bold text-[#94643E] mt-0.5"><i class="ic ic-clock"></i> ${it.hours}</p>
               <p class="text-xs text-[#6E5F54] mt-1.5 leading-relaxed">${it.desc}</p>
             </div>
-            <div class="flex flex-wrap gap-2 pt-1">
-              <a href="${it.site}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#E5DFF8] text-[#4C3B82] px-3 py-1.5 text-[11px]"><i class="ic ic-globe"></i> 官網／資訊</a>
-              <a href="${it.map}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#CFEAF7] text-[#225775] px-3 py-1.5 text-[11px]"><i class="ic ic-pin"></i> Google Maps</a>
+            <div class="flex flex-wrap gap-2 pt-1.5">
+              <a href="${it.map}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#CFEAF7] text-[#225775] px-3 py-1.5 text-xs"><i class="ic ic-pin"></i> Google Maps</a>
+              <button type="button" onclick="copyMapJp('${it.map}')" class="pixar-btn bg-[#FFF2CC] text-[#573605] px-3 py-1.5 text-xs"><i class="ic ic-copy"></i> 複製日文</button>
+              <a href="${it.site}" target="_blank" rel="noopener noreferrer" class="pixar-btn bg-[#E5DFF8] text-[#4C3B82] px-3 py-1.5 text-xs"><i class="ic ic-globe"></i> 官網／資訊</a>
             </div>
           </div>
         `).join('');
