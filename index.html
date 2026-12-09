@@ -2632,7 +2632,7 @@
 
     <footer class="text-center pt-4 pb-8 text-xs text-[#8A7B70]">
       <div class="font-black text-[#4A3B31]">ELYSE ♡ HUGO｜JAPAN WINTER HONEYMOON NAVIGATOR</div>
-      <div class="mt-1">2026.12.24 – 2027.01.02｜60fps 絲滑皮克斯繪本版 <i class="ic ic-snow"></i><i class="ic ic-sparkle"></i></div>
+      <div class="mt-1">2026.12.24 – 2027.01.02 <i class="ic ic-snow"></i><i class="ic ic-sparkle"></i></div>
     </footer>
   </main>
 
@@ -3447,9 +3447,6 @@
     const TLI={plane:'plane',train:'train',bus:'bus',taxi:'taxi',walk:'walk',food:'food'};
     function tlIcon(ev){const c=(ev.tags&&ev.tags[0]&&ev.tags[0].c)||'';return `<span class="tl-dot tl-${c}"><i class="ic ic-${TLI[c]||'pin'}"></i></span>`;}
     
-    function nearBar(){const N=[['餐廳','レストラン','food','#FFE2D9'],['便利店','コンビニ','store','#D9F0DE'],['咖啡','カフェ','coffee','#F3E4D2'],['藥妝','ドラッグストア','pill','#E6E0F6'],['廁所','トイレ','toilet','#D6ECF8'],['甜點','スイーツ','cake','#FBDDEA']];
-      return `<div class="px-1"><div class="text-[11px] font-black text-[#82520A] mb-1.5"><i class="ic ic-pin ic-c" style="--c:#E8745B"></i> 附近找找</div><div class="flex gap-2">${N.map(n=>`<a class="near-a rounded-lg flex flex-col items-center justify-center text-[10px] font-black text-[#3A2E26] leading-none flex-shrink-0" data-t="${n[1]}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('近くの'+n[1])}" target="_blank" rel="noopener noreferrer" style="background:${n[3]};text-decoration:none;width:48px;height:48px;gap:3px"><i class="ic ic-${n[2]} ic-c" style="--c:#E8745B;width:1.6em;height:1.6em"></i>${n[0]}</a>`).join('')}</div></div>`;}
-    document.addEventListener('pointerdown',(e)=>{if(!e.target.closest('.near-a')||window._geo)return;window._geo=1;if(navigator.geolocation)navigator.geolocation.getCurrentPosition((p)=>{document.querySelectorAll('.near-a').forEach((a)=>{a.href='https://www.google.com/maps/search/'+encodeURIComponent(a.dataset.t)+'/@'+p.coords.latitude+','+p.coords.longitude+',16z';});},()=>{},{timeout:6000,maximumAge:60000});});
     const dayTabsEl = document.getElementById('dayTabs');
     const dayPanesEl = document.getElementById('dayPanesContainer');
     const fetchedWeather = {};
@@ -3558,7 +3555,6 @@
             </div>
           </div>
         ` : ''}
-        ${nearBar()}
       `;
       dayPanesEl.appendChild(pane);
     });
@@ -4478,20 +4474,36 @@
   
     /* ===== 總覽時間軸、各地天氣、旅途當日自動定位、附近搜尋 ===== */
     document.getElementById('tripOverview').innerHTML=DAYS_DATA.map((d,i)=>`<button type="button" data-ov="${d.id}" class="flex-shrink-0 w-44 text-left pixar-card p-3 cursor-pointer"><div class="flex items-center gap-1.5"><span class="w-6 h-6 rounded-full bg-[#FF9B82] text-white text-[10px] font-black flex items-center justify-center">${i+1}</span><b class="text-sm">${d.shortDate}</b><span class="text-[10px] text-[#76675D]">${d.dow}</span></div><div class="text-[11px] font-bold text-[#6E5F54] mt-1.5 leading-snug">${rt(d.id).map(x=>x[0]).join(' → ')}</div></button>`).join('');
-    document.getElementById('tripOverview').addEventListener('click',(e)=>{const b=e.target.closest('[data-ov]');if(!b)return;switchDay(b.dataset.ov);document.getElementById('dayTabs').scrollIntoView({behavior:isReducedMotion?'auto':'smooth'});});
+    document.getElementById('tripOverview').addEventListener('click',(e)=>{const b=e.target.closest('[data-ov]');if(!b)return;if(typeof showPage==='function')showPage('itinerary');switchDay(b.dataset.ov);});
     async function loadWeather(dayId){
-      if(fetchedWeather[dayId])return;fetchedWeather[dayId]=true;
+      if(fetchedWeather[dayId])return;
       const box=document.getElementById('wPlaces-'+dayId),date=DDATE[dayId];
-      const diff=Math.round((new Date(date+'T00:00:00+09:00')-Date.now())/864e5),fc=diff>=0&&diff<=15;
-      const res=await Promise.all(PW[dayId].map(async([n,la,lo])=>{try{
-        const u='https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&timezone=Asia%2FTokyo&'+(fc?'daily=weather_code,temperature_2m_max,temperature_2m_min&start_date='+date+'&end_date='+date:'current=temperature_2m,weather_code');
-        const j=await(await fetch(u)).json();
-        if(fc)return{n,m:weatherCodeToMeta(j.daily.weather_code[0]),t:Math.round(j.daily.temperature_2m_min[0])+'~'+Math.round(j.daily.temperature_2m_max[0])+'°C'};
-        return{n,m:weatherCodeToMeta(j.current.weather_code),t:Math.round(j.current.temperature_2m)+'°C'};
-      }catch(e){return{n,m:{icon:'',text:''},t:'待查'};}}));
-      box.innerHTML=res.map(r=>`<span class="px-2.5 py-1 rounded-full bg-white border border-[#CBE4F2] text-[11px] font-black text-[#225775]">${r.m.icon} ${r.n} ${r.t}</span>`).join('')+`<div class="w-full text-[10px] font-bold text-[#5E8296]">${fc?'行程當日預報':'目前各地實際氣溫；行程日期的預報會在出發前 16 天內自動顯示'}</div>`;
+      const diff=Math.floor((new Date(date+'T00:00:00+09:00')-Date.now())/864e5);
+      let usedFc=false;
+      const res=await Promise.all(PW[dayId].map(async([n,la,lo])=>{
+        if(diff>=0&&diff<=14){
+          try{
+            const u='https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&timezone=Asia%2FTokyo&daily=weather_code,temperature_2m_max,temperature_2m_min&start_date='+date+'&end_date='+date;
+            const j=await(await fetch(u)).json();
+            if(j&&j.daily&&j.daily.weather_code&&j.daily.weather_code[0]!=null&&j.daily.temperature_2m_min[0]!=null&&j.daily.temperature_2m_max[0]!=null){
+              usedFc=true;
+              return{n,ok:true,m:weatherCodeToMeta(j.daily.weather_code[0]),t:Math.round(j.daily.temperature_2m_min[0])+'~'+Math.round(j.daily.temperature_2m_max[0])+'°C'};
+            }
+          }catch(e){}
+        }
+        try{
+          const u2='https://api.open-meteo.com/v1/forecast?latitude='+la+'&longitude='+lo+'&timezone=Asia%2FTokyo&current=temperature_2m,weather_code';
+          const j2=await(await fetch(u2)).json();
+          if(j2&&j2.current&&j2.current.temperature_2m!=null){
+            return{n,ok:true,m:weatherCodeToMeta(j2.current.weather_code),t:Math.round(j2.current.temperature_2m)+'°C'};
+          }
+        }catch(e){}
+        return{n,ok:false,m:{icon:'<i class="ic ic-cloud"></i>',text:'暫無資料'},t:'待查'};
+      }));
+      if(res.some(r=>r.ok))fetchedWeather[dayId]=true;
+      box.innerHTML=res.map(r=>`<span class="px-2.5 py-1 rounded-full bg-white border border-[#CBE4F2] text-xs font-black text-[#225775]">${r.m.icon} ${r.n} ${r.t}</span>`).join('')+`<div class="w-full text-[11px] font-bold text-[#5E8296]">${usedFc?'行程當日預報':'目前各地實際氣溫；行程當日預報會在出發前 14 天內自動顯示'}</div>`;
       document.getElementById('wIcon-'+dayId).innerHTML=res[0].m.icon;document.getElementById('wTemp-'+dayId).textContent=res[0].t;
-      document.getElementById('wDesc-'+dayId).textContent=(res[0].m.text?res[0].m.text+'｜':'')+DAYS_DATA.find(d=>d.id===dayId).weather.note;document.getElementById('wRange-'+dayId).textContent=fc?'當日預報':'目前氣溫';
+      document.getElementById('wDesc-'+dayId).textContent=(res[0].m.text?res[0].m.text+'｜':'')+DAYS_DATA.find(d=>d.id===dayId).weather.note;document.getElementById('wRange-'+dayId).textContent=usedFc?'當日預報':'目前氣溫';
     }
     /* 若目前日本日期在旅途期間（2026-12-24～2027-01-02），自動切換至當日行程 */
     (function initTodayDay() {
