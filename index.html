@@ -3106,7 +3106,7 @@
         refTip: {
           note: '回金澤後有餘裕可順路參考（非必去，一鍵滑動至清單）：',
           links: [
-            { label: '金澤日潮選物 5 店', section: 'shopping', filterEl: 'shopFilters', cat: '金澤日潮選物' },
+            { label: '金澤・香林坊竪町（日潮選物 5 店）', section: 'shopping', filterEl: 'shopFilters', cat: '金澤・香林坊竪町' },
             { label: '金澤參考景點（石浦神社・柳宗理僅週日開）', section: 'places' },
             { label: '金澤參考美食（麺屋大河等）', section: 'food', filterEl: 'foodFilters', cat: '金澤' }
           ]
@@ -3153,8 +3153,8 @@
           note: '今日各站順路參考口袋名單（非必去，點按鈕直接滑過去看）：',
           links: [
             { label: '金澤參考美食（もりもり寿し・箔一・烏鶏庵）', section: 'food', filterEl: 'foodFilters', cat: '金澤' },
-            { label: '金澤工藝選物（八百萬本舗・金箔屋さくだ）', section: 'shopping', filterEl: 'shopFilters', cat: '金澤工藝' },
-            { label: '金澤日潮選物 5 店（香林坊～竪町）', section: 'shopping', filterEl: 'shopFilters', cat: '金澤日潮選物' },
+            { label: '金澤・東茶屋街（八百萬本舗・金箔屋さくだ）', section: 'shopping', filterEl: 'shopFilters', cat: '金澤・東茶屋街' },
+            { label: '金澤・香林坊竪町（日潮選物 5 店）', section: 'shopping', filterEl: 'shopFilters', cat: '金澤・香林坊竪町' },
             { label: '金澤參考景點（石浦神社・蓄音器館・忍者寺）', section: 'places' }
           ]
         }
@@ -3640,22 +3640,22 @@
     ];
 
     const SHOP_ITEMS = [
-      { tags: ['新宿 LUMINE EST'], title: '新宿 LUMINE EST（＋ LUMINE 1/2・NEWoMan）', badge: '<i class="ic ic-star"></i> 12/30 必逛＋1/2 初売り', hours: 'JR 新宿東口直結｜11:00–21:00｜1/2 10:30 初売り', desc: '最愛常逛嘅 LUMINE EST 日系女裝選物大本營！南口一帶仲可順行 LUMINE 1/2、NEWoMan 與高島屋。', site: 'https://www.lumine.ne.jp/est/', map: 'https://www.google.com/maps/search/?api=1&query=ルミネエスト新宿' },
-      { tags: ['新宿 LUMINE EST', '古著與家居選物'], title: 'BEAMS JAPAN ＆ 伊勢丹新宿', badge: '日本設計選物', hours: 'JR 新宿站東口方向步行', desc: 'BEAMS JAPAN 精選日本職人設計、聯乘服飾與生活雜貨；伊勢丹網羅日系設計師品牌。', site: 'https://www.beams.co.jp/shop/beamsjapan/', map: 'https://www.google.com/maps/search/?api=1&query=BEAMS+JAPAN新宿' },
-      { tags: ['原宿澀谷', '古著與家居選物'], title: 'BEAMS BOY 原宿（旗艦店）', badge: '<i class="ic ic-star"></i> 12/30 必去', hours: '神宮前 3-25-14 1F｜平日 12:00–20:00 / 週末 11:00–20:00', desc: '主打融合 Work、Military、Sports 與 Ivy 元素的女裝與休閒單品，原宿站步行即達！', site: 'https://www.beams.co.jp/shop/hry/', map: 'https://www.google.com/maps/search/?api=1&query=ビームスボーイ原宿' },
-      { tags: ['原宿澀谷', '古著與家居選物'], title: '原宿貓街選物古著（RAGTAG・CHICAGO・niko and ...）', badge: '古著＋家居雜貨', hours: '約 11:00–20:00（排 12/30）', desc: 'RAGTAG 搵高質日牌二手、CHICAGO 尋美日復古古著、niko and ... TOKYO 逛生活家居飾物。', site: 'https://www.ragtag.jp/', map: 'https://www.google.com/maps/search/?api=1&query=RAGTAG原宿店' },
-      { tags: ['原宿澀谷'], title: 'SHIBUYA109・PARCO 6F・Scramble Square', badge: '12/29–30 澀谷', hours: '澀谷站八公口步行｜PARCO 12/31 至 18:00', desc: 'SHIBUYA109 潮流女裝、PARCO 6F Nintendo TOKYO 與 Pokémon Center、Scramble Square 品牌選物。', site: 'https://shibuya.parco.jp/shop/', map: 'https://www.google.com/maps/search/?api=1&query=渋谷PARCO' },
-      { tags: ['橫濱元旦'], title: '三井アウトレットパーク 横浜ベイサイド', badge: '<i class="ic ic-star"></i> 1/1 outlet', hours: '營業時間請看官網（歷年元旦有營業）', desc: '日本品牌 outlet，1/1 初売り與福袋。距關內約 40–60 分鐘。', site: 'https://www.google.com/search?q=三井アウトレットパーク横浜ベイサイド+営業時間', map: 'https://www.google.com/maps/search/?api=1&query=三井アウトレットパーク横浜ベイサイド' },
-      { tags: ['橫濱元旦', '古著與家居選物'], title: '橫濱 World Porters（3F 古著專區）＆ 紅磚倉庫', badge: '<i class="ic ic-torii"></i> 1/1 元旦照常營業', ny: true, hours: '1/1 元旦 10:30 起照常營業！', desc: '元旦必逛不踩雷！World Porters 3F 集結大型復古二手專區與生活選物，紅磚倉庫亦有元旦市集。', site: 'https://www.yim.co.jp/', map: 'https://www.google.com/maps/search/?api=1&query=横浜ワールドポーターズ' },
-      { tags: ['橫濱元旦', '古著與家居選物'], title: 'MARK IS 港未來・youth vintage・元町 Butter Vintage', badge: '12/31 橫濱選物古著', hours: '留意 12/31 除夕多數 18:00 提早關門', desc: 'MARK IS 集結日系家居選物，關內 youth vintage 與元町 Butter Vintage 則是橫濱超人氣復古二手店。', site: 'https://www.mec-markis.jp/mm/', map: 'https://www.google.com/maps/search/?api=1&query=MARK+IS+みなとみらい' },
-      { tags: ['金澤日潮選物', '古著與家居選物'], title: 'Phats Square（PHAETON KANAZAWA・OLD JOE STORE・Leto）', badge: '參考口袋名單', ref: true, hours: '南町 3-34（香林坊旁）｜OLD JOE 11:00–18:00（週三休）；部分樓層火水木休、11:00–15:00（建議下午 3 點前先逛，年末年始看 IG）', desc: '石川傳奇選物團隊打造，由香林坊老字號和菓子屋整棟改建！1F 女裝 Leto、2F PHAETON 金澤店與 OLD JOE 專賣店，集結經典日系復古與設計師品牌；旁長町せせらぎ通り還有同體系香氛屋 PHAETON FRAGRANCE HOUSE。', site: 'https://store.phaeton-co.com/blogs/stores', map: 'https://www.google.com/maps/search/?api=1&query=Phats+Square+金沢市南町3-34' },
-      { tags: ['金澤日潮選物', '古著與家居選物'], title: 'FUDGE UP NOTHING（片町選物・古著・音樂）', badge: '參考口袋名單', ref: true, hours: '片町 1-3-31 1F｜12:00–19:00（週六至 20:00）｜週二公休（12/27–28 正常，年末年始看 IG）', desc: '2011 年創立的金澤代表名店，將新銳日牌（YOKO SAKAMOTO、Product Twelve、ESSAY、barbell object、Antwort）、精選古著、球鞋、陶器與黑膠音樂巧妙共存在極簡空間裡。', site: 'https://fudgeupnothing.com/', map: 'https://www.google.com/maps/search/?api=1&query=FUDGE+UP+NOTHING+金沢' },
-      { tags: ['金澤日潮選物', '古著與家居選物'], title: 'PAN KANAZAWA（裏竪町人氣選物店）', badge: '參考口袋名單', ref: true, hours: '竪町 4-3｜12:00–19:00｜週三公休（12/27–28 正常，年末年始看 IG）', desc: '位在裏竪町商店街、附閣樓設計與音樂社群氛圍的人氣選物店！精選 ANCELLM、AMOMENTO、ARTE ANTWERP、HIKING PATROL 等高感度日韓歐美街頭與設計師品牌。', site: 'https://pan-kanazawa.com/', map: 'https://www.google.com/maps/search/?api=1&query=PAN+金沢市竪町4-3' },
-      { tags: ['金澤日潮選物', '古著與家居選物'], title: 'Transistor（竪町日潮經典選物）', badge: '參考口袋名單', ref: true, hours: '竪町 16 HOUSE1991 1F｜12:00–20:00｜週三公休（12/27–28 正常，年末年始看 IG）', desc: '就在 PAN 步行 1–2 分鐘處！深耕金澤的質感日牌選物店，主力販售 nonnative、MARKAWARE、AUBERGE、CCU 皮革與 CONVERSE ADDICT 等高完成度日系單品與別注款。', site: 'https://tran-sis-tor.com/', map: 'https://www.google.com/maps/search/?api=1&query=Transistor+金沢市竪町16' },
-      { tags: ['金澤日潮選物', '古著與家居選物'], title: 'Taine（里見町百年町家選物店）', badge: '參考口袋名單', ref: true, hours: '里見町 12（近新竪町・兼六園）｜12:00–19:00｜週二・三公休（12/27–28 正常，年末年始看 IG）', desc: '藏身靜謐住宅巷弄的百年古民家選物店，窗外可見雅緻日式庭園！由品味夫妻主理，精選舒適耐穿的日常設計師服飾（UNDECORATED 等）、作家器皿與生活選物，離 21 世紀美術館與兼六園步行即達。', site: 'https://www.google.com/search?q=Taine+金沢+里見町', map: 'https://www.google.com/maps/search/?api=1&query=Taine+金沢市里見町12' },
-      { tags: ['金澤工藝', '古著與家居選物'], title: '八百萬本舗（尾張町選物・百萬先生的家）', badge: '參考口袋名單', ref: true, hours: '10:00–18:00｜尾張町 2-14-20（近江町往東茶屋街途中）', desc: '昭和老五金行改建的質感町家選物商場！集結石川各地職人工藝、九谷燒生活器皿、在地名產，還能打卡石川吉祥物「ひゃくまんさん（百萬先生）」的家。', site: 'https://www.yaoyoroz-honpo.com/', map: 'https://www.google.com/maps/search/?api=1&query=八百萬本舗+金沢' },
-      { tags: ['金澤工藝', '古著與家居選物'], title: '金箔屋さくだ 本店（金箔工藝・貼金箔體驗）', badge: '參考口袋名單', ref: true, hours: '09:00–17:00（年末年始無休）｜東山 1-3-27', desc: '東茶屋街老字號金箔專門店，可買金箔保養品、筷子與小物，還可預約金箔貼畫體驗並參觀著名的純金箔廁所！', site: 'https://goldleaf-sakuda.jp/', map: 'https://www.google.com/maps/search/?api=1&query=金箔屋さくだ+本店' },
-      { tags: ['金澤工藝', '古著與家居選物'], title: '金澤傳統工藝（金澤しつらえ・九谷燒・輪島漆器・水引）', badge: '<i class="ic ic-star"></i> 12/28 必買工藝', hours: '東茶屋街及市內專門店（約 10:00–17:30）', desc: '挑選精緻九谷燒餐具、輪島塗筷碗（石田漆器店）與金澤水引（自遊花人）作為蜜月紀念家居品！', site: 'https://kanazawa.hakuichi.co.jp/shop/kanazawa-shitsurae.php', map: 'https://www.google.com/maps/search/?api=1&query=金澤しつらえ' }
+      { tags: ['東京・新宿', '百貨選物'], title: '新宿 LUMINE EST（＋ LUMINE 1/2・NEWoMan）', badge: '<i class="ic ic-star"></i> 12/30 必逛＋1/2 初売り', hours: 'JR 新宿東口直結｜11:00–21:00｜1/2 10:30 初売り', desc: '最愛常逛嘅 LUMINE EST 日系女裝選物大本營！南口一帶仲可順行 LUMINE 1/2、NEWoMan 與高島屋。', site: 'https://www.lumine.ne.jp/est/', map: 'https://www.google.com/maps/search/?api=1&query=ルミネエスト新宿' },
+      { tags: ['東京・新宿', '設計選物'], title: 'BEAMS JAPAN ＆ 伊勢丹新宿', badge: '日本設計選物', hours: 'JR 新宿站東口方向步行', desc: 'BEAMS JAPAN 精選日本職人設計、聯乘服飾與生活雜貨；伊勢丹網羅日系設計師品牌。', site: 'https://www.beams.co.jp/shop/beamsjapan/', map: 'https://www.google.com/maps/search/?api=1&query=BEAMS+JAPAN新宿' },
+      { tags: ['東京・原宿澀谷', '日牌選物'], title: 'BEAMS BOY 原宿（旗艦店）', badge: '<i class="ic ic-star"></i> 12/30 必去', hours: '神宮前 3-25-14 1F｜平日 12:00–20:00 / 週末 11:00–20:00', desc: '主打融合 Work、Military、Sports 與 Ivy 元素的女裝與休閒單品，原宿站步行即達！', site: 'https://www.beams.co.jp/shop/hry/', map: 'https://www.google.com/maps/search/?api=1&query=ビームスボーイ原宿' },
+      { tags: ['東京・原宿澀谷', '古著與家居'], title: '原宿貓街選物古著（RAGTAG・CHICAGO・niko and ...）', badge: '古著＋家居雜貨', hours: '約 11:00–20:00（排 12/30）', desc: 'RAGTAG 搵高質日牌二手、CHICAGO 尋美日復古古著、niko and ... TOKYO 逛生活家居飾物。', site: 'https://www.ragtag.jp/', map: 'https://www.google.com/maps/search/?api=1&query=RAGTAG原宿店' },
+      { tags: ['東京・原宿澀谷', '潮流商場'], title: 'SHIBUYA109・PARCO 6F・Scramble Square', badge: '12/29–30 澀谷', hours: '澀谷站八公口步行｜PARCO 12/31 至 18:00', desc: 'SHIBUYA109 潮流女裝、PARCO 6F Nintendo TOKYO 與 Pokémon Center、Scramble Square 品牌選物。', site: 'https://shibuya.parco.jp/shop/', map: 'https://www.google.com/maps/search/?api=1&query=渋谷PARCO' },
+      { tags: ['橫濱', 'Outlet'], title: '三井アウトレットパーク 横浜ベイサイド', badge: '<i class="ic ic-star"></i> 1/1 outlet', hours: '營業時間請看官網（歷年元旦有營業）', desc: '日本品牌 outlet，1/1 初売り與福袋。距關內約 40–60 分鐘。', site: 'https://www.google.com/search?q=三井アウトレットパーク横浜ベイサイド+営業時間', map: 'https://www.google.com/maps/search/?api=1&query=三井アウトレットパーク横浜ベイサイド' },
+      { tags: ['橫濱', '古著與市集'], title: '橫濱 World Porters（3F 古著專區）＆ 紅磚倉庫', badge: '<i class="ic ic-torii"></i> 1/1 元旦照常營業', ny: true, hours: '1/1 元旦 10:30 起照常營業！', desc: '元旦必逛不踩雷！World Porters 3F 集結大型復古二手專區與生活選物，紅磚倉庫亦有元旦市集。', site: 'https://www.yim.co.jp/', map: 'https://www.google.com/maps/search/?api=1&query=横浜ワールドポーターズ' },
+      { tags: ['橫濱', '古著與家居'], title: 'MARK IS 港未來・youth vintage・元町 Butter Vintage', badge: '12/31 橫濱選物古著', hours: '留意 12/31 除夕多數 18:00 提早關門', desc: 'MARK IS 集結日系家居選物，關內 youth vintage 與元町 Butter Vintage 則是橫濱超人氣復古二手店。', site: 'https://www.mec-markis.jp/mm/', map: 'https://www.google.com/maps/search/?api=1&query=MARK+IS+みなとみらい' },
+      { tags: ['金澤・香林坊竪町', '日潮選物'], title: 'Phats Square（PHAETON KANAZAWA・OLD JOE STORE・Leto）', badge: '參考口袋名單', ref: true, hours: '南町 3-34（香林坊旁）｜OLD JOE 11:00–18:00（週三休）；部分樓層火水木休、11:00–15:00（建議下午 3 點前先逛，年末年始看 IG）', desc: '石川傳奇選物團隊打造，由香林坊老字號和菓子屋整棟改建！1F 女裝 Leto、2F PHAETON 金澤店與 OLD JOE 專賣店，集結經典日系復古與設計師品牌；旁長町せせらぎ通り還有同體系香氛屋 PHAETON FRAGRANCE HOUSE。', site: 'https://store.phaeton-co.com/blogs/stores', map: 'https://www.google.com/maps/search/?api=1&query=Phats+Square+金沢市南町3-34' },
+      { tags: ['金澤・香林坊竪町', '日潮選物'], title: 'FUDGE UP NOTHING（片町選物・古著・音樂）', badge: '參考口袋名單', ref: true, hours: '片町 1-3-31 1F｜12:00–19:00（週六至 20:00）｜週二公休（12/27–28 正常，年末年始看 IG）', desc: '2011 年創立的金澤代表名店，將新銳日牌（YOKO SAKAMOTO、Product Twelve、ESSAY、barbell object、Antwort）、精選古著、球鞋、陶器與黑膠音樂巧妙共存在極簡空間裡。', site: 'https://fudgeupnothing.com/', map: 'https://www.google.com/maps/search/?api=1&query=FUDGE+UP+NOTHING+金沢' },
+      { tags: ['金澤・香林坊竪町', '日潮選物'], title: 'PAN KANAZAWA（裏竪町人氣選物店）', badge: '參考口袋名單', ref: true, hours: '竪町 4-3｜12:00–19:00｜週三公休（12/27–28 正常，年末年始看 IG）', desc: '位在裏竪町商店街、附閣樓設計與音樂社群氛圍的人氣選物店！精選 ANCELLM、AMOMENTO、ARTE ANTWERP、HIKING PATROL 等高感度日韓歐美街頭與設計師品牌。', site: 'https://pan-kanazawa.com/', map: 'https://www.google.com/maps/search/?api=1&query=PAN+金沢市竪町4-3' },
+      { tags: ['金澤・香林坊竪町', '日潮選物'], title: 'Transistor（竪町日潮經典選物）', badge: '參考口袋名單', ref: true, hours: '竪町 16 HOUSE1991 1F｜12:00–20:00｜週三公休（12/27–28 正常，年末年始看 IG）', desc: '就在 PAN 步行 1–2 分鐘處！深耕金澤的質感日牌選物店，主力販售 nonnative、MARKAWARE、AUBERGE、CCU 皮革與 CONVERSE ADDICT 等高完成度日系單品與別注款。', site: 'https://tran-sis-tor.com/', map: 'https://www.google.com/maps/search/?api=1&query=Transistor+金沢市竪町16' },
+      { tags: ['金澤・香林坊竪町', '日潮選物'], title: 'Taine（里見町百年町家選物店）', badge: '參考口袋名單', ref: true, hours: '里見町 12（近新竪町・兼六園）｜12:00–19:00｜週二・三公休（12/27–28 正常，年末年始看 IG）', desc: '藏身靜謐住宅巷弄的百年古民家選物店，窗外可見雅緻日式庭園！由品味夫妻主理，精選舒適耐穿的日常設計師服飾（UNDECORATED 等）、作家器皿與生活選物，離 21 世紀美術館與兼六園步行即達。', site: 'https://www.google.com/search?q=Taine+金沢+里見町', map: 'https://www.google.com/maps/search/?api=1&query=Taine+金沢市里見町12' },
+      { tags: ['金澤・東茶屋街', '工藝選物'], title: '八百萬本舗（尾張町選物・百萬先生的家）', badge: '參考口袋名單', ref: true, hours: '10:00–18:00｜尾張町 2-14-20（近江町往東茶屋街途中）', desc: '昭和老五金行改建的質感町家選物商場！集結石川各地職人工藝、九谷燒生活器皿、在地名產，還能打卡石川吉祥物「ひゃくまんさん（百萬先生）」的家。', site: 'https://www.yaoyoroz-honpo.com/', map: 'https://www.google.com/maps/search/?api=1&query=八百萬本舗+金沢' },
+      { tags: ['金澤・東茶屋街', '金箔體驗'], title: '金箔屋さくだ 本店（金箔工藝・貼金箔體驗）', badge: '參考口袋名單', ref: true, hours: '09:00–17:00（年末年始無休）｜東山 1-3-27', desc: '東茶屋街老字號金箔專門店，可買金箔保養品、筷子與小物，還可預約金箔貼畫體驗並參觀著名的純金箔廁所！', site: 'https://goldleaf-sakuda.jp/', map: 'https://www.google.com/maps/search/?api=1&query=金箔屋さくだ+本店' },
+      { tags: ['金澤・東茶屋街', '傳統工藝'], title: '金澤傳統工藝（金澤しつらえ・九谷燒・輪島漆器・水引）', badge: '<i class="ic ic-star"></i> 12/28 必買工藝', hours: '東茶屋街及市內專門店（約 10:00–17:30）', desc: '挑選精緻九谷燒餐具、輪島塗筷碗（石田漆器店）與金澤水引（自遊花人）作為蜜月紀念家居品！', site: 'https://kanazawa.hakuichi.co.jp/shop/kanazawa-shitsurae.php', map: 'https://www.google.com/maps/search/?api=1&query=金澤しつらえ' }
     ];
 
     function mountFilterGrid(filterElId, gridElId, items, categories) {
@@ -3701,7 +3701,7 @@
     }
 
     mountFilterGrid('foodFilters', 'foodGrid', FOOD_ITEMS, ['全部', '金澤', '橫濱', '東京', '草津']);
-    mountFilterGrid('shopFilters', 'shopGrid', SHOP_ITEMS, ['全部', '新宿 LUMINE EST', '原宿澀谷', '橫濱元旦', '古著與家居選物', '金澤日潮選物', '金澤工藝']);
+    mountFilterGrid('shopFilters', 'shopGrid', SHOP_ITEMS, ['全部', '金澤・香林坊竪町', '金澤・東茶屋街', '東京・新宿', '東京・原宿澀谷', '橫濱']);
 
     /* ========================================================================
        9. 雙人旅途記帳本 (#budget) — 支援雙幣、分攤細分、編輯、復原刪除、自動帶入日期
